@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pre školy – ako lumaportal.sk funguje, ochrana údajov, súlad so ŠVP | lumaportal.sk</title>
+<meta name="description" content="Informácie pre vedenie školy a učiteľov: čo portál ponúka, ako ho používať na hodine, ochrana osobných údajov, súlad so ŠVP, zariadenia a kontakt.">
+<meta name="theme-color" content="#0a0e24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luma portál">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0}
+.faq summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;color:var(--muted);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .in{padding:0 16px 14px;color:var(--text)}
+.faq .in p{margin:.3em 0 .7em}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}
+.chk{list-style:none;padding:0;margin:.3em 0}
+.chk li{padding:3px 0 3px 26px;position:relative}
+.chk li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+#kontakt-box[hidden]{display:none}
+@media print{body>*:not(main){display:none!important}body>main{display:block!important}.faq details>*{display:block!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">🏫 Pre vedenie školy a učiteľov</span>
+    <h1 style="margin-top:.5em">lumaportal.sk pre školy – <span class="grad-text">čo ponúka a ako funguje</span></h1>
+    <p>Bezplatný vzdelávací portál pre stredné odborné školy. Učiteľom šetrí čas pri príprave hodín a písomiek, žiakom vysvetľuje učivo zrozumiteľne a umožňuje im precvičovať. Funguje v prehliadači – bez inštalácie, registrácie a zberu osobných údajov.</p>
+  </section>
+
+  <div class="kpis" style="grid-template-columns:repeat(2,1fr)" id="kpis"></div>
+
+  <h2>Čo portál prináša</h2>
+  <div class="grid g2">
+    <div class="card"><div class="ico">🧑‍🏫</div><h3>Pre učiteľa</h3>
+      <ul class="chk">
+        <li>Príprava na hodinu: ciele, plán na 45 minút, výklad, schéma, riešený príklad, aktivity a domáca úloha.</li>
+        <li>Väzba každej témy na ŠVP – predmet, ročník, výkonový a obsahový štandard.</li>
+        <li>Písomky na tlač vo variantoch A a B s kľúčom odpovedí a bodovou stupnicou.</li>
+        <li>Skúšanie pri tabuli cez projektor s výpočtom známky.</li>
+        <li>Prehľad výsledkov testov v zariadení, tlač a export do CSV (Excel).</li>
+        <li>Vlastná klasifikačná stupnica a režim učiteľa chránený PIN-om.</li>
+      </ul></div>
+    <div class="card"><div class="ico">🧑‍🎓</div><h3>Pre žiaka</h3>
+      <ul class="chk">
+        <li>Učivo po ročníkoch a predmetoch, napísané zrozumiteľne a s príkladmi z praxe.</li>
+        <li>Kľúčové pojmy, zhrnutie a upozornenia na časté chyby.</li>
+        <li>Označené dôležité a pravdepodobne maturitné témy.</li>
+        <li>Test na mobile so známkou, rozborom po oblastiach a odporúčaním, čo zopakovať.</li>
+        <li>Odkazy na oficiálne zdroje – zákony v aktuálnom znení, ministerstvá, inštitúcie.</li>
+        <li>Funguje aj bez internetu po prvom otvorení.</li>
+      </ul></div>
+  </div>
+
+  <h2>Ako s portálom pracovať na hodine</h2>
+  <ol class="steps">
+    <li><b>Otvorte Vzdelávanie a prepnite na „Pre učiteľa“.</b>Pri prvom prepnutí si nastavíte PIN (4–8 číslic). Platí len v danom zariadení, prihlásenie vydrží 8 hodín.</li>
+    <li><b>Vyberte odbor, ročník, predmet a tému.</b>Pri téme vidíte väzbu na ŠVP a prípravu na hodinu – môžete ju premietnuť alebo vytlačiť ako kartu hodiny na A4.</li>
+    <li><b>Vysvetlite učivo.</b>Schémy sú pripravené na projektor, riešené príklady a aktivity na prácu v triede.</li>
+    <li><b>Overte vedomosti.</b>Žiaci urobia test na mobile, alebo vytlačíte písomku vo variantoch A/B (záložka Test). Kľúč vidí len učiteľ. Ústne skúšanie spustíte v záložke „Pri tabuli“.</li>
+    <li><b>Zapíšte známky.</b>Žiak ukáže výsledok s overovacím kódom, prípadne ho vytlačí. Výsledky z učiteľského zariadenia vytlačíte alebo exportujete do CSV.</li>
+  </ol>
+
+  <h2>Časté otázky</h2>
+  <div class="faq">
+    <details><summary>💶 Koľko to stojí a kto portál prevádzkuje?</summary><div class="in">
+      <p>Portál je <b>bezplatný</b>, bez reklám a bez platených častí. Ide o nezávislý neziskový projekt absolventa SOŠ Strážske (odbor Dopravná akadémia), ktorý vznikol ako poďakovanie škole. Nie je oficiálnou publikáciou ministerstva školstva.</p></div></details>
+    <details><summary>🔐 Ako je to s ochranou osobných údajov (GDPR)?</summary><div class="in">
+      <p>Portál <b>nezbiera ani neodosiela žiadne osobné údaje</b>. Nemá registráciu, používateľské účty, databázu ani analytické a reklamné cookies.</p>
+      <p>Meno a výsledok testu sa ukladajú <b>len v prehliadači zariadenia</b>, na ktorom žiak test robil (technicky localStorage). Na server sa nič neposiela a autor portálu k týmto údajom nemá prístup. Údaje sa dajú kedykoľvek vymazať tlačidlom „Vymazať všetko“ vo výsledkoch alebo vymazaním údajov stránky v prehliadači.</p>
+      <p>Stránka beží na službe GitHub Pages; tá ako každý webový server technicky spracúva IP adresu pri načítaní stránky.</p></div></details>
+    <details><summary>📚 Je obsah v súlade so ŠVP a ŠkVP?</summary><div class="in">
+      <p>Rozdelenie učiva vychádza zo štátneho vzdelávacieho programu pre skupinu odborov 37 Doprava, pošty a telekomunikácie, ktorý zverejňuje Štátny inštitút odborného vzdelávania (ŠIOV), a zo zoznamu predmetov školy. Pri každej téme je uvedený predmet, ročník, vzdelávacia oblasť, výkonový štandard (čo žiak vie) a obsahový štandard (kľúčové pojmy).</p>
+      <p>Konkrétne predmety, hodinové dotácie a poradie tém určuje <b>školský vzdelávací program</b>. Portál je podklad, ktorý si učiteľ prispôsobí podľa svojho tematického výchovno-vzdelávacieho plánu.</p></div></details>
+    <details><summary>✅ Kto kontroluje odbornú správnosť?</summary><div class="in">
+      <p>Fakty vychádzajú z platných predpisov (Slov-Lex), stránok ministerstiev a odborných inštitúcií – pri každej téme sú v záložke Zdroje. Zákony odkazujú na aktuálne znenie, aby sa dali vždy overiť.</p>
+      <p>Pri tvorbe pomáhala umelá inteligencia (Claude od Anthropic) s vyhľadávaním a štruktúrou textov; obsah zostavil a skontroloval autor. Uvítame, ak učitelia nájdené nepresnosti nahlásia – opravíme ich.</p></div></details>
+    <details><summary>🏫 Ktoré odbory a predmety sú pripravené?</summary><div class="in" id="odbory-in">
+      <p>Načítavam…</p></div></details>
+    <details><summary>📱 Na čom to funguje? Treba niečo inštalovať?</summary><div class="in">
+      <p>Funguje v každom modernom prehliadači – počítač, interaktívna tabuľa, projektor, tablet aj mobil (iPhone aj Android). Nič sa neinštaluje.</p>
+      <p>Portál sa dá pridať na plochu ako aplikácia (iPhone: Safari → Zdieľať → Pridať na plochu; Android: Chrome → ⋮ → Inštalovať aplikáciu). Po prvom otvorení funguje aj bez internetu.</p></div></details>
+    <details><summary>📝 Ako fungujú testy a známky? Nedá sa podvádzať?</summary><div class="in">
+      <p>Online test zamieša poradie otázok aj odpovedí, správne odpovede ukáže až po odovzdaní a vypočíta známku podľa stupnice, ktorú si učiteľ nastaví (predvolene 90/75/50/30 %). Výsledok má <b>overovací kód</b> a dátum.</p>
+      <p>Online test slúži hlavne na precvičovanie a priebežné hodnotenie. Na klasifikované písomky odporúčame tlačené varianty A/B – rovnaké otázky v inom poradí, s inak zoradenými odpoveďami, takže susedia neodpíšu. Každá sada má číslo série, pre ďalšiu triedu vygenerujete novú.</p></div></details>
+    <details><summary>🔒 Môže sa žiak dostať ku kľúču odpovedí?</summary><div class="in">
+      <p>Režim učiteľa (kľúče, výsledky, písomky) je chránený PIN-om v zariadení učiteľa – na školskom počítači či tablete sa k nemu žiak bez PIN-u nedostane.</p>
+      <p>Portál je otvorený verejný web bez prihlasovania, preto otázky nie sú utajené ako pri centrálnom testovaní. Na dôležité písomky odporúčame tlačené varianty A/B a novú sériu pre každú triedu.</p></div></details>
+    <details><summary>🤖 Aký je postoj portálu k umelej inteligencii?</summary><div class="in">
+      <p><b>Písomky, maturita, seminárne práce a projekty sú práca žiaka.</b> Portál AI na takéto účely neodporúča. AI sa objavuje len v kapitole „AI v praxi“, kde sa žiaci dozvedia, s čím sa stretnú vo firmách, aké má AI limity a prečo vždy rozhoduje človek.</p></div></details>
+    <details><summary>📖 Nahrádza portál učebnicu alebo učiteľa?</summary><div class="in">
+      <p>Nie. Je to <b>doplnok výučby</b> – zhrnutie učiva na opakovanie a hotové podklady, ktoré učiteľovi šetria čas. Výklad, hodnotenie aj výber tém zostávajú v rukách učiteľa.</p></div></details>
+    <details><summary>🧩 Prečo sú na portáli aj iné témy (hardvér, AI, video)?</summary><div class="in">
+      <p>Sekcie mimo Vzdelávania rozvíjajú digitálne zručnosti pre širokú verejnosť – ako vybrať počítač, ako tvoriť obsah, s akými nástrojmi sa pracuje v 20 profesiách. Môžu poslúžiť napríklad na hodinách informatiky alebo pri kariérovom poradenstve, so školskými témami sa však nemiešajú.</p></div></details>
+    <details><summary>🛠️ Dá sa portál prispôsobiť našej škole?</summary><div class="in">
+      <p>Áno. Radi doplníme témy podľa tematických plánov, upravíme rozdelenie do ročníkov podľa ŠkVP, pridáme ďalší odbor alebo predmet. Stačí poslať návrh.</p></div></details>
+    <details><summary>🐞 Ako nahlásiť chybu alebo navrhnúť zlepšenie?</summary><div class="in">
+      <p>Napíšte nám – uveďte odbor, ročník, predmet a názov témy (alebo pošlite odkaz na tému). Opravy sa na portáli prejavia spravidla do niekoľkých dní.</p></div></details>
+  </div>
+
+  <section id="kontakt-box" hidden>
+    <h2 id="kontakt">Kontakt</h2>
+    <div class="card"><p>Otázky, pripomienky, nahlásenie chyby alebo záujem o spoluprácu:</p>
+      <p style="font-size:1.15rem;margin:.2em 0"><a id="kontakt-mail" href="#"></a></p>
+      <p class="muted small" style="margin:0">Autor: <span id="kontakt-meno"></span></p></div>
+  </section>
+
+  <div class="row" style="margin:22px 0 10px"><a class="btn" href="vzdelavanie.html">🎓 Otvoriť Vzdelávanie</a><button class="btn ghost" onclick="document.querySelectorAll('.faq details').forEach(d=>d.open=true);setTimeout(()=>print(),50)">🖨️ Vytlačiť túto stránku</button></div>
+</main>
+<script src="data/ucebna.js"></script>
+<script src="data/vzd/da.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const K=window.LUMA_KONTAKT||{};
+  if(K.email){document.getElementById("kontakt-box").hidden=false;const a=document.getElementById("kontakt-mail");a.href="mailto:"+K.email;a.textContent=K.email;document.getElementById("kontakt-meno").textContent=K.meno||""}
+  const O=window.UC_ODBORY||[],V=(window.VZD&&VZD.odbory)||{};
+  const pred=new Set();Object.values(V).forEach(o=>Object.values(o.plan||{}).forEach(a=>a.forEach(x=>pred.add(x))));
+  document.getElementById("kpis").innerHTML=`<div class="kpi"><div class="v">${O.length}</div><div class="l">študijné odbory</div></div>
+    <div class="kpi"><div class="v">1.–4.</div><div class="l">ročník</div></div>
+    <div class="kpi"><div class="v">0 €</div><div class="l">bez reklám a poplatkov</div></div>
+    <div class="kpi"><div class="v">0</div><div class="l">zbieraných osobných údajov</div></div>`;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById("odbory-in").innerHTML=O.map(o=>`<p><b>${esc(o.icon+" "+o.kod+" "+o.name)}</b><br><span class="muted small">${o.vzd?"Kompletne po ročníkoch 1.–4.: učivo, príprava na hodinu, väzba na ŠVP, testy, písomky A/B, skúšanie pri tabuli.":"Karty hodín k predmetom odboru; spracovanie po ročníkoch s testami pripravujeme."}</span></p>`).join("")+
+    `<p class="small muted">Rozsah spracovaných tém postupne rozširujeme podľa učebných osnov.</p>`;
+})();
+</script>
+</body>
+</html>

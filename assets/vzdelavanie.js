@@ -36,6 +36,7 @@
     <div id="found" style="margin-top:10px"></div>
 
     <h2 id="ucitelia">Pre učiteľov</h2>
+    <div class="note">🏫 Ako portál funguje, ochrana osobných údajov, súlad so ŠVP a návod na hodinu: <a href="skoly.html"><b>stránka Pre školy</b></a>.</div>
     <div class="grid g2">
       <div class="card"><div class="ico">🧭</div><h3>Ako s portálom pracovať</h3>
         <ol style="padding-left:1.2em;margin:.3em 0">

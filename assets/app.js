@@ -1,4 +1,6 @@
 /* lumaportal.sk – spoločné prvky (hlavička, navigácia, modal, pomocníci) */
+/* Kontakt pre školy – zobrazí sa na stránke Pre školy a v pätičke */
+window.LUMA_KONTAKT={email:"",meno:"Michal Erdélyi"};
 (function(){
   const NAV=[
     {href:"index.html",     icon:"🏠", label:"Domov"},
@@ -26,7 +28,7 @@
   const foot=document.createElement("footer");
   foot.innerHTML=`<div class="wrap"><b>lumaportal.sk</b> – vzdelávací portál pre širokú verejnosť a najmä pre verejné školstvo.
   Pomáha učiteľom aj žiakom pri výučbe – vysvetľuje učivo jednoducho a zrozumiteľne a prináša moderné nástroje do škôl.
-  <a href="index.html#o-portali">O portáli</a></div>`;
+  <a href="index.html#o-portali">O portáli</a> · <a href="skoly.html">Pre školy</a>${window.LUMA_KONTAKT&&LUMA_KONTAKT.email?` · <a href="mailto:${LUMA_KONTAKT.email}">Kontakt</a>`:""}</div>`;
   document.body.append(foot);
 
   const t=document.createElement("div");t.className="toast";document.body.append(t);
