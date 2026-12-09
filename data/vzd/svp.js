@@ -6,6 +6,7 @@
 window.VZD_SVP={
   odbor:{
     da:{dok:"ŠVP pre skupinu študijných odborov 37 Doprava, pošty a telekomunikácie",zdroj:"siov"},
+    ped:{dok:"ŠVP pre skupinu študijných odborov 37 Doprava, pošty a telekomunikácie",zdroj:"siov"},
     oom:{dok:"ŠVP pre študijný odbor 9245 M ochrana osôb a majetku",zdroj:"siovr"}
   },
   /* vzdelávacia oblasť ŠVP + zameranie predmetu (zoskupenie portálu pre prehľad) */
@@ -23,6 +24,9 @@ window.VZD_SVP={
     mm:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"ekonomické vzdelávanie"},
     adk:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"komunikácia a administratíva"},
     api:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"informačné a komunikačné technológie"},
+    drk:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"technické vzdelávanie"},
+    pap:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"dopravné vzdelávanie, prevádzka"},
+    ocd:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"dopravné a obchodné vzdelávanie"},
     oom:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"bezpečnostné vzdelávanie"},
     bzp:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"právne vzdelávanie"},
     kri:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"kriminalistika"},

@@ -20,9 +20,18 @@
       VZD.topics[t.id]=t; VZD.lists[key].push(t.id);
     });
   };
+  /* zdieľané témy: odbor s "dep" (napr. ped → da) najprv načíta ročník odboru, z ktorého preberá spoločné predmety */
+  VZD.clone=function(odbor,roc,subj,ids){
+    VZD.add(odbor,roc,subj,ids.map(id=>{const t=VZD.topics[id];if(!t)return null;const c=Object.assign({},t);["id","odbor","roc","subj"].forEach(k=>delete c[k]);c.src=id;return c}).filter(Boolean));
+  };
   function loadYear(o,r){
     const k=o+r; if(VZD.loaded[k])return VZD.loaded[k];
-    return VZD.loaded[k]=new Promise((res,rej)=>{
+    const dep=(VZD.odbory[o]||{}).dep;
+    if(dep)return VZD.loaded[k]=loadYear(dep,r).then(()=>loadFile(o,r,k)).catch(e=>{delete VZD.loaded[k];throw e});
+    return VZD.loaded[k]=loadFile(o,r,k);
+  }
+  function loadFile(o,r,k){
+    return new Promise((res,rej)=>{
       const s=document.createElement("script"); s.src="data/vzd/"+o+"-"+r+".js?v="+(VZD.ver||1);
       s.onload=()=>res(); s.onerror=()=>{delete VZD.loaded[k];rej(new Error("Nepodarilo sa načítať "+s.src))};
       document.head.append(s);
