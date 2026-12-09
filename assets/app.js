@@ -24,9 +24,9 @@
   document.body.append(tab);
 
   const foot=document.createElement("footer");
-  foot.innerHTML=`<div class="wrap"><b>lumaportal.sk</b> – vzdelávací portál o počítačoch, AI a tvorbe obsahu. Autor: Michal Erdélyi.<br>
-  Ceny a FPS sú orientačné odhady (stav: ${window.DB?DB.updated:"2026"}). Pred kúpou si vždy over aktuálnu cenu v obchode.
-  Web nepredáva produkty a nemá provízne odkazy.</div>`;
+  foot.innerHTML=`<div class="wrap"><b>lumaportal.sk</b> – vzdelávací portál pre širokú verejnosť a najmä pre verejné školstvo.
+  Pomáha učiteľom aj žiakom pri výučbe – vysvetľuje učivo jednoducho a zrozumiteľne a prináša moderné nástroje do škôl.
+  <a href="index.html#o-portali">O portáli</a></div>`;
   document.body.append(foot);
 
   const t=document.createElement("div");t.className="toast";document.body.append(t);

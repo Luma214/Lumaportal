@@ -59,10 +59,18 @@
     <b>Android:</b> v Chrome menu ⋮ → <b>Pridať na plochu / Inštalovať aplikáciu</b>.</p>
     <p class="muted small" style="margin:0">Portál potom funguje ako aplikácia s vlastnou ikonou a po prvom otvorení aj bez internetu.</p>
   </div>
+
+  <h2 id="o-portali">O portáli</h2>
+  <div class="card">
+    <p><b>lumaportal.sk</b> je vzdelávací portál o počítačoch, umelej inteligencii a tvorbe obsahu a zároveň podpora pre stredné odborné školy v sekcii <a href="vzdelavanie.html">Vzdelávanie</a>.</p>
+    <p>Autor: <b>Michal Erdélyi</b>, absolvent SOŠ dopravy a služieb v Strážskom (odbor Dopravná akadémia).</p>
+    <p class="muted small" style="margin:0">Ceny a FPS sú orientačné odhady (stav: <span id="dbupd">2026</span>). Pred kúpou si vždy over aktuálnu cenu v obchode. Web nepredáva produkty a nemá provízne odkazy.</p>
+  </div>
 </main>
 <script src="data/components.js"></script>
 <script src="assets/app.js"></script>
 <script>
+if(window.DB&&DB.updated)document.getElementById("dbupd").textContent=DB.updated;
 const TIPS=[
  ["🎮","Grafika je pri hrách najdôležitejšia","Pri hernom PC daj na grafickú kartu približne 40–50 % rozpočtu."],
  ["🧠","RAM v roku 2026 zdražela","32 GB DDR5 stojí niekoľkonásobne viac ako pred rokom. Pre lacnú zostavu zváž platformu s DDR4."],
