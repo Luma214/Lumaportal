@@ -27,7 +27,7 @@
         <span class="tag">${o.kod}</span>
         <h3 style="margin-top:6px">${o.name}</h3>
         <p class="muted small">${o.desc}</p>
-        <p class="small" style="margin:0">${o.vzd?'<span class="tag ok">NOVÉ: ročníky 1.–4., učivo, testy so známkou</span>':`<b>${o.subj.length}</b> predmetov · <b>${countTopics(o.subj)}</b> tém`}</p>
+        <p class="small" style="margin:0">${o.vzd?'<span class="tag ok">NOVÉ: ročníky 1.–4., učivo, prípravy a písomky A/B</span>':`<b>${o.subj.length}</b> predmetov · <b>${countTopics(o.subj)}</b> tém`}</p>
       </a>`).join("")}
     </div>
 
@@ -44,9 +44,9 @@
           <li>Vyberte tému z kategórie.</li>
           <li>Otvorí sa karta hodiny s návrhom časového plánu na 45 minút.</li>
           <li>Kartu premietnite na projektor alebo si ju vytlačte (🖨️).</li>
-          <li>V odbore Dopravná akadémia má každá téma väzbu na ŠVP (predmet, ročník, výkonový štandard) a v režime <b>Pre učiteľa</b> aj písomku na tlač vo variantoch A/B s kľúčom.</li>
+          <li>Každá téma má väzbu na ŠVP (predmet, ročník, výkonový štandard) a v režime <b>Pre učiteľa</b> – po zadaní prístupového kódu školy – prípravu na hodinu a písomku na tlač vo variantoch A/B s kľúčom.</li>
         </ol>
-        <p class="small muted" style="margin:0">Funguje na počítači, tablete aj mobile, aj bez internetu po prvom otvorení. Žiaci sa nikam neregistrujú. Výsledky testov sa ukladajú len v zariadení, na ktorom žiak test robil – na server sa nič neposiela.</p></div>
+        <p class="small muted" style="margin:0">Funguje na počítači, tablete aj mobile, aj bez internetu po prvom otvorení. Nikto sa neregistruje a portál nezbiera osobné údaje. Režim učiteľa sa otvára prístupovým kódom školy.</p></div>
       <div class="card"><div class="ico">✅</div><h3>Odborná správnosť</h3>
         <p>Témy vychádzajú zo zoznamu predmetov školy a z platných predpisov. Ide o <b>podklad pre učiteľa</b>, nie o náhradu učebnice ani školského vzdelávacieho programu.</p>
         <p class="small muted" style="margin:0">Predpisy sa menia – pri zákonoch uvádzame číslo predpisu, aby sa dalo overiť aktuálne znenie na slov-lex.sk. Pripomienky a návrhy na doplnenie veľmi radi zapracujeme.</p></div>

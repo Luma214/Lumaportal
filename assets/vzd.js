@@ -47,28 +47,28 @@
   const grade=p=>{const s=scale();for(let i=0;i<4;i++)if(p>=s[i])return i+1;return 5};
   const GR=["","výborný","chválitebný","dobrý","dostatočný","nedostatočný"];
   let mode=LS.get("vzd_mode","ziak");
-  /* PIN pre režim učiteľa – uložený len ako odtlačok (hash) v tomto zariadení; prihlásenie platí 8 hodín */
-  const TEACH_MS=8*3600e3;
-  const pinHash=p=>code("luma-pin|"+p)+code(p+"|vzd");
-  if(mode==="ucitel"&&!(LS.get("vzd_pin",null)&&Date.now()<LS.get("vzd_teach_until",0))){mode="ziak";LS.set("vzd_mode",mode)}
-  function setMode(m){mode=m;LS.set("vzd_mode",m);if(m==="ucitel")LS.set("vzd_teach_until",Date.now()+TEACH_MS);else LS.set("vzd_teach_until",0);VZD.route()}
-  function pinDialog(kind){
-    const nw=kind!=="enter";
-    openModal(`<h2 style="margin-top:0">🔒 ${kind==="change"?"Zmena PIN-u":nw?"Nastavte PIN učiteľa":"Režim pre učiteľa"}</h2>
-      <p class="small muted">${nw?"Režim učiteľa obsahuje kľúče k testom a písomkám. Zvoľte 4 až 8 číslic. PIN platí len v tomto zariadení a prehliadači – žiakom ho neprezrádzajte.":"Zadajte PIN. Prihlásenie platí 8 hodín alebo do prepnutia na Pre žiaka."}</p>
-      <form id="pinF"><label class="small">PIN</label><input class="vz-in" id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8">
-      ${nw?'<label class="small">PIN ešte raz</label><input class="vz-in" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8">':""}
-      <p id="pinE" class="small" style="color:var(--red);min-height:1.2em;margin:0 0 6px"></p>
-      <button class="btn" type="submit">${nw?"Uložiť PIN":"Prihlásiť"}</button></form>
-      ${nw?"":'<p class="small muted" style="margin-top:12px">Zabudnutý PIN: v nastaveniach prehliadača vymažte údaje stránky lumaportal.sk – zmažú sa aj výsledky testov v tomto zariadení.</p>'}`);
+  /* Režim učiteľa – prístupový kód školy (Michal ho dáva škole). Uložený je len odtlačok SHA-256, nie samotný kód.
+     Online testy pre žiakov sú zatiaľ vypnuté – portál slúži učiteľom (učivo, príprava, písomky A/B, skúšanie pri tabuli). */
+  const TEACH_MS=30*24*3600e3;
+  const TEACH_HASH="f3b10d0b15464118f55c721a4189ffd41d3f26221de50cd1053be2ff462b5e4b";
+  const ZIACI_TESTY=false;   // zapnúť až po dohode so školou a so serverovým prihlásením
+  async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+  if(mode==="ucitel"&&!(LS.get("vzd_ok",null)===TEACH_HASH&&Date.now()<LS.get("vzd_teach_until",0))){mode="ziak";LS.set("vzd_mode",mode)}
+  function setMode(m){mode=m;LS.set("vzd_mode",m);VZD.route()}
+  function logout(){LS.set("vzd_ok",null);LS.set("vzd_teach_until",0);setMode("ziak");toast&&toast("Odhlásené z režimu učiteľa")}
+  function codeDialog(){
+    openModal(`<h2 style="margin-top:0">🔒 Režim pre učiteľa</h2>
+      <p class="small muted">Zadajte prístupový kód školy. Režim učiteľa obsahuje prípravy na hodinu, písomky A/B s kľúčom a skúšanie pri tabuli. Kód neprezrádzajte žiakom.</p>
+      <form id="pinF"><label class="small">Prístupový kód</label><input class="vz-in" id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="12">
+      <label class="small"><input type="checkbox" id="pinR" checked> zapamätať na tomto zariadení 30 dní</label>
+      <p id="pinE" class="small" style="color:var(--red);min-height:1.2em;margin:6px 0"></p>
+      <button class="btn" type="submit">Prihlásiť</button></form>
+      <p class="small muted" style="margin-top:12px">Kód ste nedostali? Požiadajte o neho autora portálu – kontakt je na stránke <a href="skoly.html">Pre školy</a>.</p>`);
     const f=document.getElementById("pinF"),e1=document.getElementById("pin1"),err=document.getElementById("pinE");setTimeout(()=>e1.focus(),50);
-    f.onsubmit=ev=>{ev.preventDefault();const a=e1.value.trim();
-      if(nw){const b=document.getElementById("pin2").value.trim();
-        if(!/^\d{4,8}$/.test(a)){err.textContent="PIN musí mať 4 až 8 číslic.";return}
-        if(a!==b){err.textContent="PIN-y sa nezhodujú.";return}
-        LS.set("vzd_pin",pinHash(a));closeModal();toast&&toast(kind==="change"?"PIN zmenený ✓":"PIN uložený ✓");if(kind!=="change")setMode("ucitel");return}
-      if(pinHash(a)===LS.get("vzd_pin","")){closeModal();setMode("ucitel")}
-      else{err.textContent="Nesprávny PIN.";e1.value="";e1.focus()}};
+    f.onsubmit=async ev=>{ev.preventDefault();const a=e1.value.trim();
+      let h="";try{h=await sha("lumaportal-skola|"+a)}catch(x){err.textContent="Prehliadač nepodporuje overenie kódu – otvorte stránku cez https.";return}
+      if(h===TEACH_HASH){LS.set("vzd_ok",h);LS.set("vzd_teach_until",Date.now()+(document.getElementById("pinR").checked?TEACH_MS:8*3600e3));closeModal();setMode("ucitel")}
+      else{err.textContent="Nesprávny kód.";e1.value="";e1.focus()}};
   }
 
   /* ---------- pomocníci ---------- */
@@ -244,7 +244,7 @@
       <details class="acc" style="margin-top:10px"><summary>🔐 Kľúč na obrazovke – séria ${serie(t.id)}</summary><div class="in"><div class="tablewrap">
         <table class="t vz-keyt"><thead><tr><th>Otázka</th><th>A</th><th>B</th></tr></thead><tbody>${K.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td><b>${r[2]}</b></td></tr>`).join("")}</tbody></table></div>
         <p class="small muted">Hodnotenie: ${pointScale(n)}</p></div></details></div>
-      <h3>📱 Online test na mobile</h3><div id="vzOnline"></div>`;
+      ${ZIACI_TESTY?'<h3>📱 Online test na mobile</h3><div id="vzOnline"></div>':""}`;
   }
   let curTopic=null;
   function sheetFor(t,k){
@@ -257,12 +257,14 @@
     return cardSheet(t,false);
   }
 
+  const lockedHTML=()=>`<div class="vz-box wa"><h4>🔒 Len pre učiteľa</h4>Písomky, kľúče a skúšanie sú v režime <b>Pre učiteľa</b> (prístupový kód školy). Online testy pre žiakov zatiaľ nie sú spustené.</div>`;
+
   /* ---------- hlavný layout ---------- */
   const app=document.getElementById("app");
   function shell(inner){
     app.innerHTML=`<div class="vz-mode noprint" role="tablist" aria-label="Režim">
       <button data-mode="ucitel" class="${mode==="ucitel"?"on":""}">👨‍🏫 Pre učiteľa</button>
-      <button data-mode="ziak" class="${mode==="ziak"?"on":""}">🧑‍🎓 Pre žiaka</button></div>${inner}`;
+      <button data-mode="ziak" class="${mode==="ziak"?"on":""}">📖 Učivo</button></div>${inner}`;
   }
   const crumb=a=>`<nav class="vz-crumb noprint"><a href="#">Vzdelávanie</a>${a.map(x=>` › ${x[1]?`<a href="${x[1]}">${esc(x[0])}</a>`:`<span>${esc(x[0])}</span>`}`).join("")}</nav>`;
 
@@ -277,7 +279,7 @@
       <h2>Hľadať tému</h2><input class="vz-in" type="search" id="vzFind" placeholder="${esc(P.hint||"Napr. tachograf, CMR, súvaha, kalkulácia…")}">
       <div id="vzFound"></div>
       ${mode==="ucitel"?`<h2>Pre učiteľa</h2><div class="grid g2">
-        <a class="card" href="#v/vysledky"><div class="ico">📊</div><h3>Výsledky testov v tomto zariadení</h3><p class="muted small">Prehľad, tlač a export do CSV. Údaje sa neposielajú na žiadny server.</p></a>
+        <a class="card" href="#v/vysledky"><div class="ico">📊</div><h3>Výsledky skúšania pri tabuli</h3><p class="muted small">Prehľad, tlač a export do CSV. Údaje zostávajú v tomto zariadení, neposielajú sa na žiadny server.</p></a>
         <a class="card" href="#v/nastavenia"><div class="ico">⚙️</div><h3>Klasifikačná stupnica</h3><p class="muted small">Aktuálne: 1 od ${scale()[0]} %, 2 od ${scale()[1]} %, 3 od ${scale()[2]} %, 4 od ${scale()[3]} %.</p></a></div>`:""}
       <div class="note" style="margin-top:16px">ℹ️ ${esc(P.pozn||"Rozdelenie tém do ročníkov vychádza zo štátneho vzdelávacieho programu pre skupinu odborov 37 Doprava. Školský vzdelávací program sa môže líšiť – učiteľ ho prispôsobí podľa tematického plánu.")}</div>`);
     const f=document.getElementById("vzFind"),out=document.getElementById("vzFound");
@@ -311,7 +313,8 @@
     const t=VZD.topics[id]; if(!t){shell('<p>Téma sa nenašla.</p><a href="#">Späť</a>');return}
     const o=ODB(t.odbor),s=SUBJ(t.subj),list=VZD.lists[t.odbor+"|"+t.roc+"|"+t.subj],ix=list.indexOf(id);
     tab=tab||"ucivo";curTopic=t;
-    const T=[["ucivo",mode==="ucitel"?"📋 Príprava na hodinu":"📖 Učivo"],["test",mode==="ucitel"?"📝 Test · A/B":"📝 Test"],["zdroje","🔗 Zdroje"]];
+    const T=[["ucivo",mode==="ucitel"?"📋 Príprava na hodinu":"📖 Učivo"],["test",mode==="ucitel"?"📝 Písomka A/B":"📝 Test"],["zdroje","🔗 Zdroje"]];
+    if(mode!=="ucitel"&&!ZIACI_TESTY)T.splice(1,1);
     if(mode==="ucitel")T.splice(2,0,["tabula","🧑‍🏫 Pri tabuli"]);
     shell(`${crumb([[o.kod,"#v/"+t.odbor],[t.roc+". ročník","#v/"+t.odbor+"/"+t.roc],[s.name,"#v/"+t.odbor+"/"+t.roc+"/"+t.subj]])}
       <div class="vz-printhead">lumaportal.sk · ${esc(o.kod+" "+o.name)} · ${t.roc}. ročník · ${esc(s.name)}</div>
@@ -322,8 +325,9 @@
       <div id="vzBody"></div>
       <div class="vz-nav noprint">${ix>0?`<a class="btn ghost sm" href="#v/t/${list[ix-1]}">‹ Predchádzajúca</a>`:"<span></span>"}${ix<list.length-1?`<a class="btn ghost sm" href="#v/t/${list[ix+1]}">Ďalšia téma ›</a>`:`<a class="btn ghost sm" href="#v/${t.odbor}/${t.roc}" onclick="sessionStorage.setItem('vzd_open','${t.subj}')">Späť na predmet</a>`}</div>`);
     const B=document.getElementById("vzBody");
-    if(tab==="test"){if(mode==="ucitel"){B.innerHTML=teacherTestPanel(t);testStart(document.getElementById("vzOnline"),t)}else testStart(B,t)}
-    else if(tab==="tabula")boardStart(B,t);
+    if(tab==="test"){if(mode==="ucitel"){B.innerHTML=teacherTestPanel(t);if(ZIACI_TESTY)testStart(document.getElementById("vzOnline"),t)}else if(ZIACI_TESTY)testStart(B,t);else B.innerHTML=lockedHTML()}
+    else if(tab==="tabula"&&mode!=="ucitel")B.innerHTML=lockedHTML();
+    else if(tab==="tabula"&&mode==="ucitel")boardStart(B,t);
     else if(tab==="zdroje")B.innerHTML=srcHTML(t);
     else B.innerHTML=mode==="ucitel"?teacherHTML(t):studentHTML(t);
     B.querySelectorAll(".vz-svg").forEach(f=>{f.scrollLeft=(f.scrollWidth-f.clientWidth)/2});
@@ -339,7 +343,7 @@
       ${t.pozor?`<div class="vz-box wa"><h4>⚠️ Pozor, častá chyba</h4>${fmt(t.pozor)}</div>`:""}
       ${glossary(t)}
       ${t.zhrn?`<div class="vz-box go"><h4>📌 Zhrnutie</h4><ul>${t.zhrn.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></div>`:""}
-      <div class="row noprint" style="margin-top:14px"><a class="btn" href="#v/t/${t.id}/test">📝 Otestuj sa (${(t.test||[]).length} otázok)</a><button class="btn ghost" data-psheet="ucivo">🖨️ Vytlačiť učivo</button></div>
+      <div class="row noprint" style="margin-top:14px">${ZIACI_TESTY?`<a class="btn" href="#v/t/${t.id}/test">📝 Otestuj sa (${(t.test||[]).length} otázok)</a>`:""}<button class="btn ghost" data-psheet="ucivo">🖨️ Vytlačiť učivo</button></div>
       <p class="small muted">Učebný text je zhrnutie na opakovanie, nenahrádza výklad učiteľa ani učebnicu. Pri zákonoch over aktuálne znenie na slov-lex.sk.</p></article>`;
   }
   function teacherHTML(t){
@@ -441,7 +445,7 @@
   function viewResults(){
     const all=LS.get("vzd_results",[]);
     shell(`${crumb([["Výsledky testov"]])}<div class="vz-printhead">Výsledky testov · lumaportal.sk · ${today()}</div><h1 style="font-size:1.6rem">📊 Výsledky v tomto zariadení</h1>
-      <p class="muted small noprint">Výsledky sa ukladajú len v prehliadači tohto zariadenia. Žiak ukáže výsledok na mobile alebo ho vytlačí; overovací kód sa zhoduje s kódom v tomto zozname.</p>
+      <p class="muted small noprint">Výsledky skúšania pri tabuli sa ukladajú len v prehliadači tohto zariadenia a neposielajú sa na žiadny server.</p>
       <input class="vz-in noprint" id="rf" placeholder="Filtrovať podľa mena, triedy alebo témy">
       <div class="tablewrap"><table class="t" id="rt"><thead><tr><th>Dátum</th><th>Žiak</th><th>Trieda</th><th>Téma</th><th>%</th><th>Zn.</th><th>Kód</th></tr></thead><tbody></tbody></table></div>
       <div class="row noprint" style="margin-top:12px"><button class="btn" data-print>🖨️ Vytlačiť</button><button class="btn ghost" id="rcsv">⬇️ Export CSV</button><button class="btn ghost" id="rdel">🗑️ Vymazať všetko</button></div>`);
@@ -460,7 +464,7 @@
       <p class="muted small">Zadajte minimálne percento pre každú známku. Platí pre testy aj skúšanie pri tabuli v tomto zariadení.</p>
       <div class="vz-scale">${[1,2,3,4].map(g=>`<label>${g} – ${GR[g]} od</label><span><input class="vz-in" type="number" min="0" max="100" id="s${g}" value="${s[g-1]}"> %</span>`).join("")}<label>5 – ${GR[5]}</label><span class="muted">menej</span></div>
       <div class="row" style="margin-top:12px"><button class="btn" id="ssave">Uložiť</button><button class="btn ghost" id="sdef">Predvolená (90/75/50/30)</button></div>
-      <h2>🔒 PIN učiteľa</h2><p class="muted small">PIN chráni režim učiteľa (kľúče, výsledky, nastavenia) v tomto zariadení.</p><button class="btn ghost" data-pinchange>Zmeniť PIN</button>`);
+      <h2>🔒 Režim učiteľa</h2><p class="muted small">Prihlásenie platí na tomto zariadení. Na zdieľanom počítači sa po hodine odhláste.</p><button class="btn ghost" data-logout>Odhlásiť režim učiteľa</button>`);
     document.getElementById("ssave").onclick=()=>{const v=[1,2,3,4].map(g=>Math.max(0,Math.min(100,+document.getElementById("s"+g).value||0)));
       if(!(v[0]>v[1]&&v[1]>v[2]&&v[2]>v[3])){toast&&toast("Hranice musia klesať: 1 > 2 > 3 > 4");return}LS.set("vzd_scale",v);toast&&toast("Stupnica uložená ✓")};
     document.getElementById("sdef").onclick=()=>{LS.set("vzd_scale",DEF_SCALE);viewSettings()};
@@ -471,8 +475,8 @@
   /* ---------- udalosti a smerovanie ---------- */
   document.addEventListener("click",e=>{
     const m=e.target.closest("[data-mode]");if(m){const w=m.dataset.mode;if(w===mode)return;
-      if(w==="ucitel"){pinDialog(LS.get("vzd_pin",null)?"enter":"new");return}setMode(w);return}
-    if(e.target.closest("[data-pinchange]")&&mode==="ucitel"){pinDialog("change");return}
+      if(w==="ucitel"){codeDialog();return}setMode(w);return}
+    if(e.target.closest("[data-logout]")){logout();return}
     if(e.target.closest("[data-print]"))printNow();
     const ps=e.target.closest("[data-psheet]");if(ps&&curTopic){const h=sheetFor(curTopic,ps.dataset.psheet);if(h)printSheet(h);return}
     if(e.target.closest("[data-newserie]")&&curTopic&&mode==="ucitel"){const S=LS.get("vzd_serie",{});S[curTopic.id]=serie(curTopic.id)+1;LS.set("vzd_serie",S);toast&&toast("Nová séria "+S[curTopic.id]+" – vytlačte varianty aj kľúč znova");viewTopic(curTopic.id,"test")}
