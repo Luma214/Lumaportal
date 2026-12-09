@@ -152,3 +152,26 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 30px;colo
 .toc{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
 .calc>*{min-width:0}
 .pc ul{padding-left:1em;margin:.3em 0 0}
+.tabbar a{font-size:.6rem}
+.tabbar a span{font-size:1.15rem}
+/* ikonové dlaždice na úvode */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;color:var(--text);background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:14px 6px;min-height:104px;font-weight:700;font-size:.86rem;line-height:1.2}
+.tile .ti{font-size:2rem;line-height:1}
+.tile:hover{border-color:var(--indigo)}
+.tile.big{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;padding:16px;text-align:left;min-height:0;background:linear-gradient(135deg,#22d3ee22,#6366f133 60%,#c026d322);border-color:#6366f188}
+.tile.big .ti{font-size:2.6rem}
+.tile.big small{display:block;font-weight:500;color:var(--muted);font-size:.82rem;margin-top:3px}
+/* tlač karty hodiny */
+@media print{
+  body{background:#fff!important;color:#000!important;padding:0!important}
+  body>*:not(.modal){display:none!important}
+  .modal{position:static!important;display:block!important;background:none!important}
+  .sheet{max-height:none!important;overflow:visible!important;border:0!important;background:#fff!important;color:#000!important;padding:0!important;animation:none!important;max-width:none!important}
+  .sheet .x,.noprint{display:none!important}
+  .lesson details{display:block}.lesson details>summary::after{content:""}
+  .lesson details .in{display:block!important;color:#000}
+  .note,.tag,.pill,details.acc,table.t td{color:#000!important;background:none!important;border-color:#999!important}
+  .grad-text{color:#000!important;-webkit-text-fill-color:#000}
+}

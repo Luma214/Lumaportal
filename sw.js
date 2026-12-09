@@ -1,6 +1,6 @@
 /* lumaportal.sk – jednoduchý offline cache (po prvej návšteve funguje aj bez internetu) */
-const V="luma-v1";
-const FILES=["./","index.html","hardver.html","kalkulacka.html","ai.html","video.html","profesie.html",
+const V="luma-v2";
+const FILES=["./","index.html","hardver.html","kalkulacka.html","ai.html","video.html","profesie.html","vzdelavanie.html","assets/vzdelavanie.js","data/ucebna.js","data/ucebna-doprava.js","data/ucebna-ekonomika.js","data/ucebna-oom.js",
 "assets/style.css","assets/app.js","assets/kalkulacka.js","assets/hardver.js","assets/icon-192.png",
 "data/components.js","data/games.js","data/professions.js","manifest.webmanifest"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});

@@ -2,6 +2,7 @@
 (function(){
   const NAV=[
     {href:"index.html",     icon:"🏠", label:"Domov"},
+    {href:"vzdelavanie.html",icon:"🎓", label:"Vzdelávanie"},
     {href:"hardver.html",   icon:"🧩", label:"Hardvér"},
     {href:"kalkulacka.html",icon:"⚡", label:"Kalkulačka"},
     {href:"ai.html",        icon:"🤖", label:"AI"},
