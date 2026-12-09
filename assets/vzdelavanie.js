@@ -22,12 +22,12 @@
 
     <h2>Vyberte odbor</h2>
     <div class="grid g3">${UC_ODBORY.map(o=>`
-      <a class="card" href="#${o.key}" style="border-top:3px solid ${o.color}">
+      <a class="card" href="#${o.vzd?"v/":""}${o.key}" style="border-top:3px solid ${o.color}">
         <div class="ico" style="font-size:2.4rem">${o.icon}</div>
         <span class="tag">${o.kod}</span>
         <h3 style="margin-top:6px">${o.name}</h3>
         <p class="muted small">${o.desc}</p>
-        <p class="small" style="margin:0"><b>${o.subj.length}</b> predmetov · <b>${countTopics(o.subj)}</b> tém</p>
+        <p class="small" style="margin:0">${o.vzd?'<span class="tag ok">NOVÉ: ročníky 1.–4., učivo, testy so známkou</span>':`<b>${o.subj.length}</b> predmetov · <b>${countTopics(o.subj)}</b> tém`}</p>
       </a>`).join("")}
     </div>
 
@@ -44,7 +44,7 @@
           <li>Otvorí sa karta hodiny s návrhom časového plánu na 45 minút.</li>
           <li>Kartu premietnite na projektor alebo si ju vytlačte (🖨️).</li>
         </ol>
-        <p class="small muted" style="margin:0">Funguje na počítači, tablete aj mobile, aj bez internetu po prvom otvorení. Žiaci sa nikam neregistrujú a neukladajú sa o nich žiadne údaje.</p></div>
+        <p class="small muted" style="margin:0">Funguje na počítači, tablete aj mobile, aj bez internetu po prvom otvorení. Žiaci sa nikam neregistrujú. Výsledky testov sa ukladajú len v zariadení, na ktorom žiak test robil – na server sa nič neposiela.</p></div>
       <div class="card"><div class="ico">✅</div><h3>Odborná správnosť</h3>
         <p>Témy vychádzajú zo zoznamu predmetov školy a z platných predpisov. Ide o <b>podklad pre učiteľa</b>, nie o náhradu učebnice ani školského vzdelávacieho programu.</p>
         <p class="small muted" style="margin:0">Predpisy sa menia – pri zákonoch uvádzame číslo predpisu, aby sa dalo overiť aktuálne znenie na slov-lex.sk. Pripomienky a návrhy na doplnenie veľmi radi zapracujeme.</p></div>
@@ -144,6 +144,7 @@
 
   function route(){
     if(window.closeModal)closeModal();
+    if(location.hash.startsWith("#v/")&&window.VZD&&VZD.route){VZD.route();return}
     const [ok,sk]=location.hash.slice(1).split("/");
     const o=O(ok);
     if(o&&sk&&S(sk))viewSubject(o,sk); else if(o)viewOdbor(o); else viewHome();

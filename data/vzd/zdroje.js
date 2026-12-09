@@ -1,0 +1,33 @@
+/* Overené zdroje (december 2026). Témy na ne odkazujú kľúčom: zdr:[["zcd","poznámka k téme"]].
+   Zákony vedú na slov-lex.sk – vždy aktuálne znenie. */
+window.VZD_ZDROJE={
+  zcd:{n:"Zákon č. 56/2012 Z. z. o cestnej doprave",kto:"Slov-Lex – právny a informačný portál MS SR",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2012/56/"},
+  zcp:{n:"Zákon č. 8/2009 Z. z. o cestnej premávke",kto:"Slov-Lex",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/8/"},
+  zpv:{n:"Zákon č. 106/2018 Z. z. o prevádzke vozidiel v cestnej premávke",kto:"Slov-Lex",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2018/106/"},
+  zpc:{n:"Zákon č. 462/2007 Z. z. o organizácii pracovného času v doprave",kto:"Slov-Lex",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/462/"},
+  zuc:{n:"Zákon č. 431/2002 Z. z. o účtovníctve",kto:"Slov-Lex",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/"},
+  zdph:{n:"Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty",kto:"Slov-Lex",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/"},
+  zdp:{n:"Zákon č. 595/2003 Z. z. o dani z príjmov",kto:"Slov-Lex",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/"},
+  obz:{n:"Obchodný zákonník (zákon č. 513/1991 Zb.)",kto:"Slov-Lex",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/513/"},
+  ziv:{n:"Živnostenský zákon (zákon č. 455/1991 Zb.)",kto:"Slov-Lex",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1991/455/"},
+  zp:{n:"Zákonník práce (zákon č. 311/2001 Z. z.)",kto:"Slov-Lex",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/"},
+  cmr:{n:"Dohovor CMR (vyhláška č. 11/1975 Zb.)",kto:"Slov-Lex – Dohovor o prepravnej zmluve v medzinárodnej cestnej nákladnej doprave",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1975/11/"},
+  oou:{n:"Zákon č. 18/2018 Z. z. o ochrane osobných údajov",kto:"Slov-Lex",url:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2018/18/"},
+  e561:{n:"Nariadenie (ES) č. 561/2006 – doba jazdy a odpočinku",kto:"EUR-Lex – právo Európskej únie",url:"https://eur-lex.europa.eu/legal-content/SK/TXT/?uri=CELEX:32006R0561"},
+  adr:{n:"Dohoda ADR – preprava nebezpečných vecí po ceste",kto:"UNECE – Európska hospodárska komisia OSN (anglicky)",url:"https://unece.org/about-adr"},
+  inco:{n:"Pravidlá Incoterms® 2020",kto:"Medzinárodná obchodná komora ICC (anglicky)",url:"https://iccwbo.org/business-solutions/incoterms-rules/"},
+  mindop:{n:"Ministerstvo dopravy SR",kto:"Oficiálna stránka ministerstva – infraštruktúra, stratégie, cestná doprava",url:"https://www.mindop.sk"},
+  ssc:{n:"Slovenská správa ciest",kto:"Správca ciest I. triedy – mapy cestnej siete, sčítanie dopravy",url:"https://www.ssc.sk"},
+  zsr:{n:"Železnice Slovenskej republiky",kto:"Správca železničnej infraštruktúry – mapa tratí, poloha vlakov",url:"https://www.zsr.sk"},
+  nsat:{n:"Dopravný úrad",kto:"Štátny dozor nad leteckou, železničnou a vodnou dopravou",url:"https://www.nsat.sk"},
+  ec:{n:"Európska komisia – Mobilita a doprava",kto:"Dopravná politika EÚ, TEN-T, bezpečnosť cestnej premávky",url:"https://transport.ec.europa.eu"},
+  emyto:{n:"Elektronické mýto – emyto.sk",kto:"Národná diaľničná spoločnosť (od 1. 1. 2027 nový mýtny systém)",url:"https://www.emyto.sk"},
+  eznamka:{n:"Elektronická diaľničná známka – eznamka.sk",kto:"Národná diaľničná spoločnosť",url:"https://eznamka.sk"},
+  fs:{n:"Finančná správa SR",kto:"Dane, DPH, clo, tranzit – návody a formuláre",url:"https://www.financnasprava.sk"},
+  nbs:{n:"Národná banka Slovenska",kto:"Ochrana finančného spotrebiteľa, upozornenia na podvody",url:"https://nbs.sk/dohlad-nad-financnym-trhom/ofs/"},
+  pp:{n:"5PEŇAZÍ – finančné vzdelávanie NBS",kto:"Bezplatné kurzy, kvízy a simulátor podvodov",url:"https://5penazi.sk/"},
+  orsr:{n:"Obchodný register SR",kto:"Ministerstvo spravodlivosti SR – vyhľadávanie firiem podľa IČO",url:"https://www.orsr.sk"},
+  siov:{n:"ŠIOV – skupina odborov 37 Doprava",kto:"Štátne vzdelávacie programy pre stredné odborné školy",url:"https://siov.sk/skupina-37-doprava-posty-a-telekomunikacie/"},
+  uoou:{n:"Úrad na ochranu osobných údajov SR",kto:"GDPR – usmernenia pre firmy a školy",url:"https://dataprotection.gov.sk"},
+  excel:{n:"Pomoc a vzdelávanie pre Excel",kto:"Microsoft Support – návody k vzorcom, funkciám a grafom",url:"https://support.microsoft.com/sk-sk/excel"}
+};

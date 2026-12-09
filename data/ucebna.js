@@ -10,7 +10,7 @@ window.UC_SCHOOL = {
 };
 
 window.UC_ODBORY = [
-  { key:"da", kod:"3767 M", name:"Dopravná akadémia", icon:"🚌", color:"#22d3ee",
+  { key:"da", vzd:true, kod:"3767 M", name:"Dopravná akadémia", icon:"🚌", color:"#22d3ee",
     desc:"Ekonomika, logistika a organizácia cestnej dopravy. Absolvent riadi prepravu, pripravuje kalkulácie a môže viesť dopravnú firmu.",
     subj:["dos","dog","cev","bcd","cdo","ptd","log","eko","uct","pvd","mm","adk","api","fgr"] },
   { key:"ped", kod:"3760 M", name:"Prevádzka a ekonomika dopravy", icon:"🚛", color:"#a78bfa",
