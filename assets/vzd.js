@@ -265,12 +265,12 @@
       <h1 style="margin-top:.3em">${esc(o.name)}</h1><p>${esc(o.desc)}</p></section>
       <h2>Vyber ročník</h2>
       <div class="vz-years">${[1,2,3,4].map(r=>`<a class="vz-year" href="#v/${ok}/${r}"><b>${r}.</b>ročník<br><small class="muted">${P.plan[r].length} predmetov</small></a>`).join("")}</div>
-      <h2>Hľadať tému</h2><input class="vz-in" type="search" id="vzFind" placeholder="Napr. tachograf, CMR, súvaha, kalkulácia…">
+      <h2>Hľadať tému</h2><input class="vz-in" type="search" id="vzFind" placeholder="${esc(P.hint||"Napr. tachograf, CMR, súvaha, kalkulácia…")}">
       <div id="vzFound"></div>
       ${mode==="ucitel"?`<h2>Pre učiteľa</h2><div class="grid g2">
         <a class="card" href="#v/vysledky"><div class="ico">📊</div><h3>Výsledky testov v tomto zariadení</h3><p class="muted small">Prehľad, tlač a export do CSV. Údaje sa neposielajú na žiadny server.</p></a>
         <a class="card" href="#v/nastavenia"><div class="ico">⚙️</div><h3>Klasifikačná stupnica</h3><p class="muted small">Aktuálne: 1 od ${scale()[0]} %, 2 od ${scale()[1]} %, 3 od ${scale()[2]} %, 4 od ${scale()[3]} %.</p></a></div>`:""}
-      <div class="note" style="margin-top:16px">ℹ️ Rozdelenie tém do ročníkov vychádza zo štátneho vzdelávacieho programu pre skupinu odborov 37 Doprava. Školský vzdelávací program sa môže líšiť – učiteľ ho prispôsobí podľa tematického plánu.</div>`);
+      <div class="note" style="margin-top:16px">ℹ️ ${esc(P.pozn||"Rozdelenie tém do ročníkov vychádza zo štátneho vzdelávacieho programu pre skupinu odborov 37 Doprava. Školský vzdelávací program sa môže líšiť – učiteľ ho prispôsobí podľa tematického plánu.")}</div>`);
     const f=document.getElementById("vzFind"),out=document.getElementById("vzFound");
     f.oninput=()=>{const q=f.value.trim().toLowerCase();if(q.length<2){out.innerHTML="";return}
       out.innerHTML='<p class="muted small">Hľadám…</p>';

@@ -16,7 +16,7 @@ window.UC_ODBORY = [
   { key:"ped", kod:"3760 M", name:"Prevádzka a ekonomika dopravy", icon:"🚛", color:"#a78bfa",
     desc:"Technicko-ekonomické zručnosti pre dopravnú, prepravnú a colnú oblasť so zameraním na cestnú a mestskú dopravu.",
     subj:["dos","dog","drk","bcd","pap","ocd","log","eko","uct","mm","adk","api","fgr"] },
-  { key:"oom", kod:"9245 M", name:"Ochrana osôb a majetku", icon:"🛡️", color:"#34d399",
+  { key:"oom", vzd:true, kod:"9245 M", name:"Ochrana osôb a majetku", icon:"🛡️", color:"#34d399",
     desc:"Príprava pre súkromné bezpečnostné služby, Policajný zbor a ozbrojené sily. Škola ponúka aj duálne vzdelávanie.",
     subj:["oom","bzp","kri","bit","bei","psk","stz","sbp","adk","fgr"] }
 ];

@@ -5,7 +5,8 @@
    Ak chce učiteľ tému priradiť presne, doplní do témy: svp:{vs:"…", os:"…", obl:"…"}. */
 window.VZD_SVP={
   odbor:{
-    da:{dok:"ŠVP pre skupinu študijných odborov 37 Doprava, pošty a telekomunikácie",zdroj:"siov"}
+    da:{dok:"ŠVP pre skupinu študijných odborov 37 Doprava, pošty a telekomunikácie",zdroj:"siov"},
+    oom:{dok:"ŠVP pre študijný odbor 9245 M ochrana osôb a majetku",zdroj:"siovr"}
   },
   /* vzdelávacia oblasť ŠVP + zameranie predmetu (zoskupenie portálu pre prehľad) */
   subj:{
@@ -22,6 +23,14 @@ window.VZD_SVP={
     mm:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"ekonomické vzdelávanie"},
     adk:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"komunikácia a administratíva"},
     api:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"informačné a komunikačné technológie"},
+    oom:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"bezpečnostné vzdelávanie"},
+    bzp:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"právne vzdelávanie"},
+    kri:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"kriminalistika"},
+    bit:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"bezpečnostné technológie"},
+    bei:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"informačné technológie a kybernetická bezpečnosť"},
+    psk:{obl:"Odborné vzdelávanie – teoretické vzdelávanie",zam:"psychológia a komunikácia"},
+    stz:{obl:"Odborné vzdelávanie – teoretické a praktické vzdelávanie",zam:"zdravotná príprava, prvá pomoc"},
+    sbp:{obl:"Odborné vzdelávanie – praktická príprava",zam:"špeciálna bezpečnostná príprava"},
     fgr:{obl:"Finančná gramotnosť (prierezovo podľa Národného štandardu finančnej gramotnosti)",zam:"finančné vzdelávanie"}
   }
 };
