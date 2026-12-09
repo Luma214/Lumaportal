@@ -175,3 +175,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 30px;colo
   .note,.tag,.pill,details.acc,table.t td{color:#000!important;background:none!important;border-color:#999!important}
   .grad-text{color:#000!important;-webkit-text-fill-color:#000}
 }
+/* opravy: mobilná lišta len na mobile, obsah mriežky nepreteká */
+@media(min-width:860px){.tabbar{display:none}body{padding-bottom:0}}
+.grid>*,.plist>*{min-width:0}
+pre.code{overflow-wrap:anywhere}
