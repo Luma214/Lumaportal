@@ -44,9 +44,9 @@
           <li>Vyberte tému z kategórie.</li>
           <li>Otvorí sa karta hodiny s návrhom časového plánu na 45 minút.</li>
           <li>Kartu premietnite na projektor alebo si ju vytlačte (🖨️).</li>
-          <li>Každá téma má väzbu na ŠVP (predmet, ročník, výkonový štandard) a v režime <b>Pre učiteľa</b> – po zadaní prístupového kódu školy – prípravu na hodinu a písomku na tlač vo variantoch A/B s kľúčom.</li>
+          <li>Každá téma má väzbu na ŠVP (predmet, ročník, výkonový štandard), prípravu na hodinu a písomku na tlač vo variantoch A/B s kľúčom.</li>
         </ol>
-        <p class="small muted" style="margin:0">Funguje na počítači, tablete aj mobile, aj bez internetu po prvom otvorení. Nikto sa neregistruje a portál nezbiera osobné údaje. Režim učiteľa sa otvára prístupovým kódom školy.</p></div>
+        <p class="small muted" style="margin:0">Funguje na počítači, tablete aj mobile, aj bez internetu po prvom otvorení. Nikto sa neregistruje a portál nezbiera osobné údaje.</p></div>
       <div class="card"><div class="ico">✅</div><h3>Odborná správnosť</h3>
         <p>Témy vychádzajú zo zoznamu predmetov školy a z platných predpisov. Ide o <b>podklad pre učiteľa</b>, nie o náhradu učebnice ani školského vzdelávacieho programu.</p>
         <p class="small muted" style="margin:0">Predpisy sa menia – pri zákonoch uvádzame číslo predpisu, aby sa dalo overiť aktuálne znenie na slov-lex.sk. Pripomienky a návrhy na doplnenie veľmi radi zapracujeme.</p></div>
