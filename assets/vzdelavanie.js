@@ -43,6 +43,7 @@
           <li>Vyberte tému z kategórie.</li>
           <li>Otvorí sa karta hodiny s návrhom časového plánu na 45 minút.</li>
           <li>Kartu premietnite na projektor alebo si ju vytlačte (🖨️).</li>
+          <li>V odbore Dopravná akadémia má každá téma väzbu na ŠVP (predmet, ročník, výkonový štandard) a v režime <b>Pre učiteľa</b> aj písomku na tlač vo variantoch A/B s kľúčom.</li>
         </ol>
         <p class="small muted" style="margin:0">Funguje na počítači, tablete aj mobile, aj bez internetu po prvom otvorení. Žiaci sa nikam neregistrujú. Výsledky testov sa ukladajú len v zariadení, na ktorom žiak test robil – na server sa nič neposiela.</p></div>
       <div class="card"><div class="ico">✅</div><h3>Odborná správnosť</h3>

@@ -47,7 +47,7 @@
   const today=()=>new Date().toLocaleString("sk-SK",{day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"});
   const tags=t=>(t.z==="m"?`<span class="bdg m">🎓 pravdepodobne maturitná</span>`:"")+(t.z==="d"||t.z==="m"?`<span class="bdg d">⭐ dôležitá</span>`:"");
   function printNow(){document.body.classList.add("vp");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("vp"),400)},50)}
-  window.addEventListener("afterprint",()=>document.body.classList.remove("vp"));
+  window.addEventListener("afterprint",()=>document.body.classList.remove("vp","vps"));
 
   /* ---------- SVG schémy (vlastné, generované z dát) ---------- */
   function wrap(txt,n){const w=String(txt).split(" ");const L=[];let c="";w.forEach(x=>{if((c+" "+x).trim().length>n&&c){L.push(c);c=x}else c=(c+" "+x).trim()});if(c)L.push(c);return L}
@@ -98,6 +98,133 @@
     return `<p class="muted small">Odkazy vedú na oficiálne a odborné stránky (zákony v aktuálnom znení, ministerstvá, inštitúcie). Obrázky a schémy si pozri priamo tam – na portáli používame iba vlastné schémy.</p>${L||'<p class="muted">Zdroje pripravujeme.</p>'}`;
   }
 
+  /* ---------- väzba na ŠVP ---------- */
+  function svpData(t){
+    const S=window.VZD_SVP||{odbor:{},subj:{}},o=ODB(t.odbor)||{},s=SUBJ(t.subj),sv=(S.subj||{})[t.subj]||{},so=(S.odbor||{})[t.odbor]||{},x=t.svp||{};
+    const z=(window.VZD_ZDROJE||{})[so.zdroj]||null,hod=((VZD.odbory[t.odbor]||{}).hod||{})[t.roc+"|"+t.subj];
+    let vs=String(x.vs||t.ciel||"").trim().replace(/\.$/,"");
+    if(/^\p{Lu}\p{Ll}/u.test(vs))vs=vs.charAt(0).toLowerCase()+vs.slice(1);
+    const vsL=vs?vs.split(/,\s+(?=\p{Ll}+ť[\s,])|\s+a\s+(?=\p{Ll}+ť\s)/u).filter(Boolean):[];
+    return {odbor:((o.kod||"")+" "+(o.name||"")).trim(),dok:so.dok||"Štátny vzdelávací program",url:z&&z.url,
+      obl:x.obl||sv.obl||"Odborné vzdelávanie – teoretické vzdelávanie",zam:sv.zam||"",predmet:s.name,kod:s.kod,roc:t.roc,hod,
+      celok:t.celok||"",h:t.h,vsL,os:x.os||(t.pojmy||[]).map(p=>p[0]).join(", "),mat:t.z==="m"};
+  }
+  function svpTable(t,cls){
+    const d=svpData(t);
+    return `<table class="${cls||"t vz-svpt"}"><tbody>
+      <tr><th>Dokument</th><td>${esc(d.dok)} · odbor ${esc(d.odbor)}${d.url&&!cls?` · <a href="${esc(d.url)}" target="_blank" rel="noopener">ŠIOV ↗</a>`:""}</td></tr>
+      <tr><th>Vzdelávacia oblasť</th><td>${esc(d.obl)}${d.zam?` <span class="muted">(${esc(d.zam)})</span>`:""}</td></tr>
+      <tr><th>Predmet</th><td><b>${esc(d.predmet)}</b> (${esc(d.kod)}) – podľa ŠkVP</td></tr>
+      <tr><th>Ročník</th><td>${d.roc}. ročník${d.hod?` · ${d.hod} h týždenne`:""}${d.celok?` · celok: ${esc(d.celok)}`:""}${d.h?` · téma: ${d.h} h`:""}</td></tr>
+      <tr><th>Výkonový štandard</th><td>Žiak vie:<ul>${d.vsL.map(v=>`<li>${esc(v)}</li>`).join("")}</ul></td></tr>
+      ${d.os?`<tr><th>Obsahový štandard</th><td>${esc(d.os)}</td></tr>`:""}
+      ${d.mat?`<tr><th>Maturita</th><td>Označená ako pravdepodobne maturitná – overte podľa maturitných zadaní vašej školy.</td></tr>`:""}
+    </tbody></table>`;
+  }
+  function svpHTML(t,open){
+    const d=svpData(t);
+    return `<details class="vz-svp"${open?" open":""}><summary>📚 Väzba na ŠVP <span class="muted small">· ${esc(d.kod)} · ${d.roc}. ročník · ${d.vsL.length} ${d.vsL.length==1?"výstup":d.vsL.length<5?"výstupy":"výstupov"}</span></summary>
+      <div class="in">${svpTable(t)}<p class="small muted" style="margin:.5em 0 0">Výkonový štandard témy je sformulovaný z cieľa témy v súlade so štruktúrou ŠVP (výkonový + obsahový štandard). Predmety, rozdelenie do ročníkov a hodinové dotácie určuje ŠkVP vašej školy – overte ich v tematickom výchovno-vzdelávacom pláne.</p></div></details>`;
+  }
+
+  /* ---------- čistá tlač (A4) ---------- */
+  function printSheet(html){
+    let d=document.getElementById("vzPrint");
+    if(!d){d=document.createElement("div");d.id="vzPrint";document.body.append(d)}
+    d.innerHTML=html;document.body.classList.add("vps");
+    setTimeout(()=>window.print(),80);
+  }
+  const planOf=t=>t.plan||[[5,"Motivácia: "+(t.mot||"otázka z praxe – čo o téme žiaci vedia?")],[20,"Výklad: "+(t.ziak||[]).map(x=>x[0]).join(" → ")],[12,"Aktivita: "+((t.akt||[])[0]||"práca vo dvojiciach")],[8,"Overenie: 4–5 otázok z testu ústne alebo krátky test na mobile (záložka Test), zhrnutie, domáca úloha"]];
+  function psHead(t,label){
+    const o=ODB(t.odbor)||{},s=SUBJ(t.subj);
+    return `<div class="ps-head"><span>lumaportal.sk · ${esc((o.kod||"")+" "+(o.name||""))}</span><span>${esc(label)}</span></div>
+      <div class="ps-sub">${esc(s.name)} (${esc(s.kod)}) · ${t.roc}. ročník${t.celok?" · "+esc(t.celok):""}${t.h?" · "+t.h+" h":""}</div>`;
+  }
+  function cardSheet(t,teacher){
+    const sec=(t.ziak||[]).map(x=>`<h3>${esc(x[0])}</h3>${para(x[1])}`).join("");
+    const gl=(t.pojmy||[]).length?`<h2>Kľúčové pojmy</h2><dl class="ps-gl">${t.pojmy.map(p=>`<dt>${esc(p[0])}</dt><dd>${fmt(p[1])}</dd>`).join("")}</dl>`:"";
+    if(teacher)return `<section class="ps-page">${psHead(t,"Karta hodiny – pre učiteľa")}
+      <h1>${esc(t.t)}</h1>
+      <h2>Väzba na ŠVP</h2>${svpTable(t,"ps-t ps-svp")}
+      <h2>Ciele hodiny</h2><p>${fmt(t.ciel||"")}</p>
+      <h2>Plán hodiny (45 min)</h2><table class="ps-t"><tbody>${planOf(t).map(p=>`<tr><th>${p[0]} min</th><td>${fmt(p[1])}</td></tr>`).join("")}</tbody></table>
+      ${t.vyklad?`<h2>Poznámky k výkladu</h2>${para(t.vyklad)}`:""}
+      <h2>Učivo</h2>${sec}${t.schema?svg(t.schema):""}
+      ${t.pr?`<div class="ps-box"><b>Riešený príklad</b>${para(t.pr)}</div>`:""}
+      ${t.pozor?`<div class="ps-box"><b>Častá chyba:</b> ${fmt(t.pozor)}</div>`:""}
+      ${gl}
+      ${(t.akt||[]).length?`<h2>Aktivity</h2><ul>${t.akt.map(a=>`<li>${fmt(a)}</li>`).join("")}</ul>`:""}
+      ${t.du?`<h2>Domáca úloha</h2><p>${fmt(t.du)}</p>`:""}
+      <p class="ps-foot">Podklad pre učiteľa – overte podľa ŠkVP a aktuálneho znenia predpisov (slov-lex.sk). Vytlačené ${today()}.</p></section>`;
+    return `<section class="ps-page">${psHead(t,"Učivo")}
+      <h1>${esc(t.t)}</h1>
+      ${t.ciel?`<div class="ps-box"><b>Po tejto téme budeš vedieť:</b> ${fmt(t.ciel)}</div>`:""}
+      ${sec}${t.schema?svg(t.schema):""}
+      ${t.pr?`<div class="ps-box"><b>Príklad z praxe</b>${para(t.pr)}</div>`:""}
+      ${t.pozor?`<div class="ps-box"><b>Pozor, častá chyba:</b> ${fmt(t.pozor)}</div>`:""}
+      ${gl}
+      ${t.zhrn?`<h2>Zhrnutie</h2><ul>${t.zhrn.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`:""}
+      <p class="ps-foot">Učebný text na opakovanie, nenahrádza výklad učiteľa ani učebnicu.</p></section>`;
+  }
+
+  /* ---------- písomka vo variantoch A/B ---------- */
+  function rng(seed){let a=2166136261;for(const c of seed){a^=c.charCodeAt(0);a=Math.imul(a,16777619)}
+    return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
+  const sShuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const serie=id=>(LS.get("vzd_serie",{})[id])||1;
+  function variant(t,V){
+    const r=rng(t.id+"|"+V+"|"+serie(t.id));
+    return sShuffle(t.test||[],r).map(q=>{const opts=sShuffle([q[1],q[2],q[3],q[4]].filter(x=>x!=null&&x!==""),r);return {q:q[0],opts,ok:opts.indexOf(q[1])}});
+  }
+  const L="abcd";
+  function pointScale(n){const s=scale();return [1,2,3,4].map(g=>`${g}: ${Math.ceil(n*s[g-1]/100)}–${g===1?n:Math.ceil(n*s[g-2]/100)-1} b.`).join(" · ")+` · 5: menej ako ${Math.ceil(n*s[3]/100)} b.`}
+  function testSheet(t,V){
+    const Q=variant(t,V),o=ODB(t.odbor)||{},s=SUBJ(t.subj);
+    return `<section class="ps-page ps-test">
+      <div class="ps-head"><span>lumaportal.sk · ${esc(o.kod||"")} · ${esc(s.name)} · ${t.roc}. ročník</span><span>Séria ${serie(t.id)}</span></div>
+      <div class="ps-trow"><div><div class="ps-sub">Písomná previerka</div><h1>${esc(t.t)}</h1></div><div class="ps-var">${V}</div></div>
+      <table class="ps-who"><tbody><tr><td>Meno a priezvisko:</td><td style="width:30%">Trieda:</td></tr>
+        <tr><td>Dátum:</td><td>Body: ______ / ${Q.length} &nbsp; Známka: ____</td></tr></tbody></table>
+      <p class="ps-ins">Pri každej otázke zakrúžkuj <b>jednu</b> správnu odpoveď. Za každú správnu odpoveď získaš 1 bod.</p>
+      <ol class="ps-q">${Q.map(q=>`<li><div class="qt">${esc(q.q)}</div><ol class="ps-o">${q.opts.map((x,j)=>`<li><span class="lt">${L[j]})</span> ${esc(x)}</li>`).join("")}</ol></li>`).join("")}</ol>
+      <p class="ps-foot">Hodnotenie – ${pointScale(Q.length)}</p></section>`;
+  }
+  function keyRows(t){const A=variant(t,"A"),B=variant(t,"B");return A.map((q,i)=>[i+1,L[q.ok],L[B[i].ok]])}
+  function keySheet(t){
+    const A=variant(t,"A"),B=variant(t,"B");
+    const list=(Q,V)=>`<h2>Variant ${V} – správne odpovede</h2><ol class="ps-kl">${Q.map(q=>`<li>${esc(q.q)} → <b>${L[q.ok]}) ${esc(q.opts[q.ok])}</b></li>`).join("")}</ol>`;
+    return `<section class="ps-page">${psHead(t,"KĽÚČ – len pre učiteľa")}
+      <h1>${esc(t.t)}</h1><p class="ps-sub">Kľúč k písomke · séria ${serie(t.id)} · ${A.length} otázok · 1 bod za otázku</p>
+      <table class="ps-t ps-key"><thead><tr><th>Otázka</th>${A.map((_,i)=>`<th>${i+1}</th>`).join("")}</tr></thead><tbody>
+        <tr><th>Variant A</th>${A.map(q=>`<td>${L[q.ok]}</td>`).join("")}</tr>
+        <tr><th>Variant B</th>${B.map(q=>`<td>${L[q.ok]}</td>`).join("")}</tr></tbody></table>
+      <p><b>Hodnotenie:</b> ${pointScale(A.length)}</p>
+      ${list(A,"A")}${list(B,"B")}
+      <p class="ps-foot">Kľúč platí len pre písomky so sériou ${serie(t.id)}. Vytlačené ${today()}.</p></section>`;
+  }
+  function teacherTestPanel(t){
+    const n=(t.test||[]).length,K=keyRows(t);
+    return `<div class="vz-box go noprint"><h4>📄 Písomka na tlač – varianty A a B</h4>
+      <p class="small" style="margin:.2em 0 .6em">Oba varianty majú tých istých ${n} otázok v inom poradí a s inak zoradenými odpoveďami, takže susedia v lavici neodpíšu. Na písomke je číslo série – kľúč k nej je len v režime učiteľa. Pre ďalšiu triedu si vygenerujte novú sériu.</p>
+      <div class="row"><button class="btn sm" data-psheet="A">🖨️ Variant A</button><button class="btn sm" data-psheet="B">🖨️ Variant B</button>
+      <button class="btn ghost sm" data-psheet="AB">🖨️ A + B</button><button class="btn ghost sm" data-psheet="kluc">🔐 Kľúč</button>
+      <button class="btn ghost sm" data-newserie>🔁 Nová séria (teraz ${serie(t.id)})</button></div>
+      <details class="acc" style="margin-top:10px"><summary>🔐 Kľúč na obrazovke – séria ${serie(t.id)}</summary><div class="in"><div class="tablewrap">
+        <table class="t vz-keyt"><thead><tr><th>Otázka</th><th>A</th><th>B</th></tr></thead><tbody>${K.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td><b>${r[2]}</b></td></tr>`).join("")}</tbody></table></div>
+        <p class="small muted">Hodnotenie: ${pointScale(n)}</p></div></details></div>
+      <h3>📱 Online test na mobile</h3><div id="vzOnline"></div>`;
+  }
+  let curTopic=null;
+  function sheetFor(t,k){
+    const T=mode==="ucitel";
+    if(k==="karta")return cardSheet(t,T);
+    if(!T)return k==="ucivo"?cardSheet(t,false):"";
+    if(k==="A"||k==="B")return testSheet(t,k);
+    if(k==="AB")return testSheet(t,"A")+testSheet(t,"B");
+    if(k==="kluc")return keySheet(t);
+    return cardSheet(t,false);
+  }
+
   /* ---------- hlavný layout ---------- */
   const app=document.getElementById("app");
   function shell(inner){
@@ -141,7 +268,7 @@
       ${P.plan[r].map(sk=>{const s=SUBJ(sk),ids=VZD.lists[ok+"|"+r+"|"+sk]||[],osn=P.osnova[r+"|"+sk]||[],hod=(P.hod||{})[r+"|"+sk];
         const done=ids.map(id=>VZD.topics[id]);
         const rest=osn.filter(x=>!done.some(t=>t.t===x));
-        return `<details class="vz-subj" id="p-${sk}"><summary><span class="ic">${s.icon}</span><span><span class="nm">${esc(s.name)}</span><br><span class="mt">${s.kod}${hod?" · "+hod+" h týždenne":""} · ${done.length} spracovaných tém · ${done.filter(t=>t.z==="m").length} maturitných</span></span></summary>
+        return `<details class="vz-subj" id="p-${sk}"><summary><span class="ic">${s.icon}</span><span><span class="nm">${esc(s.name)}</span><br><span class="mt">${s.kod}${hod?" · "+hod+" h týždenne":""}${(window.VZD_SVP&&VZD_SVP.subj[sk])?" · ŠVP: "+esc(VZD_SVP.subj[sk].zam):""} · ${done.length} spracovaných tém · ${done.filter(t=>t.z==="m").length} maturitných</span></span></summary>
           <div class="in"><div class="vz-tl">${done.map((t,i)=>topicLink(t,"📄",t.celok)).join("")}</div>
           ${rest.length?`<p class="small muted" style="margin:12px 0 4px"><b>Ďalšie učivo ročníka (osnova):</b></p><ul class="vz-osn small">${rest.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div></details>`}).join("")}`);
     const h=sessionStorage.getItem("vzd_open");if(h){const d=document.getElementById("p-"+h);if(d){d.open=true;d.scrollIntoView({block:"start"})}sessionStorage.removeItem("vzd_open")}
@@ -151,18 +278,19 @@
   function viewTopic(id,tab){
     const t=VZD.topics[id]; if(!t){shell('<p>Téma sa nenašla.</p><a href="#">Späť</a>');return}
     const o=ODB(t.odbor),s=SUBJ(t.subj),list=VZD.lists[t.odbor+"|"+t.roc+"|"+t.subj],ix=list.indexOf(id);
-    tab=tab||"ucivo";
-    const T=[["ucivo",mode==="ucitel"?"📋 Príprava na hodinu":"📖 Učivo"],["test","📝 Test"],["zdroje","🔗 Zdroje"]];
+    tab=tab||"ucivo";curTopic=t;
+    const T=[["ucivo",mode==="ucitel"?"📋 Príprava na hodinu":"📖 Učivo"],["test",mode==="ucitel"?"📝 Test · A/B":"📝 Test"],["zdroje","🔗 Zdroje"]];
     if(mode==="ucitel")T.splice(2,0,["tabula","🧑‍🏫 Pri tabuli"]);
     shell(`${crumb([[o.kod,"#v/"+t.odbor],[t.roc+". ročník","#v/"+t.odbor+"/"+t.roc],[s.name,"#v/"+t.odbor+"/"+t.roc+"/"+t.subj]])}
       <div class="vz-printhead">lumaportal.sk · ${esc(o.kod+" "+o.name)} · ${t.roc}. ročník · ${esc(s.name)}</div>
       <div class="pill">${s.icon} ${esc(s.name)} · ${t.roc}. ročník${t.celok?" · "+esc(t.celok):""}</div>
       <h1 style="font-size:clamp(1.45rem,5vw,2.1rem);margin:.45em 0 .2em">${esc(t.t)}</h1><div>${tags(t)}${t.h?`<span class="bdg p">⏱️ ${t.h} ${t.h==1?"hodina":"hodiny"}</span>`:""}</div>
       <nav class="vz-tabs noprint">${T.map(x=>`<a href="#v/t/${id}/${x[0]}" class="${tab===x[0]?"on":""}">${x[1]}</a>`).join("")}</nav>
+      ${tab==="ucivo"?svpHTML(t,mode==="ucitel"):""}
       <div id="vzBody"></div>
       <div class="vz-nav noprint">${ix>0?`<a class="btn ghost sm" href="#v/t/${list[ix-1]}">‹ Predchádzajúca</a>`:"<span></span>"}${ix<list.length-1?`<a class="btn ghost sm" href="#v/t/${list[ix+1]}">Ďalšia téma ›</a>`:`<a class="btn ghost sm" href="#v/${t.odbor}/${t.roc}" onclick="sessionStorage.setItem('vzd_open','${t.subj}')">Späť na predmet</a>`}</div>`);
     const B=document.getElementById("vzBody");
-    if(tab==="test")testStart(B,t);
+    if(tab==="test"){if(mode==="ucitel"){B.innerHTML=teacherTestPanel(t);testStart(document.getElementById("vzOnline"),t)}else testStart(B,t)}
     else if(tab==="tabula")boardStart(B,t);
     else if(tab==="zdroje")B.innerHTML=srcHTML(t);
     else B.innerHTML=mode==="ucitel"?teacherHTML(t):studentHTML(t);
@@ -179,11 +307,11 @@
       ${t.pozor?`<div class="vz-box wa"><h4>⚠️ Pozor, častá chyba</h4>${fmt(t.pozor)}</div>`:""}
       ${glossary(t)}
       ${t.zhrn?`<div class="vz-box go"><h4>📌 Zhrnutie</h4><ul>${t.zhrn.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul></div>`:""}
-      <div class="row noprint" style="margin-top:14px"><a class="btn" href="#v/t/${t.id}/test">📝 Otestuj sa (${(t.test||[]).length} otázok)</a><button class="btn ghost" data-print>🖨️ Vytlačiť učivo</button></div>
+      <div class="row noprint" style="margin-top:14px"><a class="btn" href="#v/t/${t.id}/test">📝 Otestuj sa (${(t.test||[]).length} otázok)</a><button class="btn ghost" data-psheet="ucivo">🖨️ Vytlačiť učivo</button></div>
       <p class="small muted">Učebný text je zhrnutie na opakovanie, nenahrádza výklad učiteľa ani učebnicu. Pri zákonoch over aktuálne znenie na slov-lex.sk.</p></article>`;
   }
   function teacherHTML(t){
-    const plan=t.plan||[[5,"Motivácia: "+(t.mot||"otázka z praxe – čo o téme žiaci vedia?")],[20,"Výklad: "+(t.ziak||[]).map(x=>x[0]).join(" → ")],[12,"Aktivita: "+((t.akt||[])[0]||"práca vo dvojiciach")],[8,"Overenie: 4–5 otázok z testu ústne alebo krátky test na mobile (záložka Test), zhrnutie, domáca úloha"]];
+    const plan=planOf(t);
     return `<article class="vz-doc">
       <div class="vz-box go"><h4>🎯 Ciele hodiny</h4>${fmt(t.ciel||"")}</div>
       <h3>⏱️ Plán hodiny (45 min)</h3><table class="t vz-plan"><tbody>${plan.map(p=>`<tr><td>${p[0]} min</td><td>${fmt(p[1])}</td></tr>`).join("")}</tbody></table>
@@ -194,7 +322,7 @@
       <h3>🛠️ Aktivity</h3><ul>${(t.akt||[]).map(a=>`<li>${fmt(a)}</li>`).join("")}</ul>
       ${t.du?`<h3>🏠 Domáca úloha</h3><p>${fmt(t.du)}</p>`:""}
       <details class="acc"><summary>🔐 Kľúč k testu (${(t.test||[]).length} otázok)</summary><div class="in"><ol>${(t.test||[]).map(q=>`<li>${esc(q[0])}<br><b>✅ ${esc(q[1])}</b></li>`).join("")}</ol></div></details>
-      <div class="row noprint" style="margin-top:14px"><button class="btn" data-print>🖨️ Vytlačiť prípravu</button><a class="btn ghost" href="#v/t/${t.id}/tabula">🧑‍🏫 Skúšanie pri tabuli</a></div>
+      <div class="row noprint" style="margin-top:14px"><button class="btn" data-psheet="karta">🖨️ Vytlačiť kartu hodiny</button><a class="btn ghost" href="#v/t/${t.id}/test">📄 Písomka A/B</a><a class="btn ghost" href="#v/t/${t.id}/tabula">🧑‍🏫 Skúšanie pri tabuli</a></div>
       <p class="small muted">Podklad pre učiteľa – overte podľa ŠkVP a aktuálneho znenia predpisov.</p></article>`;
   }
 
@@ -311,6 +439,8 @@
   document.addEventListener("click",e=>{
     const m=e.target.closest("[data-mode]");if(m){mode=m.dataset.mode;LS.set("vzd_mode",mode);VZD.route();return}
     if(e.target.closest("[data-print]"))printNow();
+    const ps=e.target.closest("[data-psheet]");if(ps&&curTopic){const h=sheetFor(curTopic,ps.dataset.psheet);if(h)printSheet(h);return}
+    if(e.target.closest("[data-newserie]")&&curTopic&&mode==="ucitel"){const S=LS.get("vzd_serie",{});S[curTopic.id]=serie(curTopic.id)+1;LS.set("vzd_serie",S);toast&&toast("Nová séria "+S[curTopic.id]+" – vytlačte varianty aj kľúč znova");viewTopic(curTopic.id,"test")}
   });
   VZD.route=function(){
     const p=location.hash.slice(1).split("/");  // v / ...

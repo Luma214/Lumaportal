@@ -95,3 +95,68 @@
   body.vp h3{break-after:avoid}
   body.vp .vz-q{break-inside:avoid}
 }
+
+/* Väzba na ŠVP */
+.vz-svp{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--indigo);border-radius:14px;margin:12px 0}
+.vz-svp>summary{cursor:pointer;padding:11px 14px;font-weight:700;list-style:none}
+.vz-svp>summary::-webkit-details-marker{display:none}
+.vz-svp>summary::after{content:" ›";color:var(--muted)}
+.vz-svp[open]>summary::after{content:" ˅"}
+.vz-svp .in{padding:0 12px 12px}
+table.vz-svpt th{text-transform:none;letter-spacing:0;font-size:.82rem;vertical-align:top;white-space:nowrap;width:1%;padding-right:12px}
+.vz-svpt ul{margin:.25em 0 0;padding-left:1.15em}
+@media(max-width:560px){.vz-svpt th,.vz-svpt td{display:block;width:auto;white-space:normal}.vz-svpt th{border:0;padding-bottom:0}}
+.vz-keyt th,.vz-keyt td{text-align:center}
+
+/* Čistá tlač A4: karta hodiny, učivo, písomka A/B, kľúč */
+#vzPrint{display:none}
+@page{size:A4;margin:14mm 14mm 15mm}
+@media print{
+  body.vps{background:#fff!important;padding:0!important;margin:0!important}
+  body.vps>*:not(#vzPrint),body.vps>main#app{display:none!important}
+  body.vps>#vzPrint{display:block!important}
+  #vzPrint{color:#000;font:10.5pt/1.45 "Segoe UI",Roboto,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #vzPrint *{color:#000!important;-webkit-text-fill-color:#000!important;background:none!important;box-shadow:none!important}
+  #vzPrint .ps-page{break-after:page;page-break-after:always}
+  #vzPrint .ps-page:last-child{break-after:auto;page-break-after:auto}
+  #vzPrint .ps-head{display:flex;justify-content:space-between;gap:10px;font-size:8.5pt;border-bottom:1.5px solid #000;padding-bottom:3px;margin-bottom:6px}
+  #vzPrint .ps-sub{font-size:9pt;color:#333!important;-webkit-text-fill-color:#333!important}
+  #vzPrint h1{font-size:16pt;line-height:1.2;margin:4px 0 8px}
+  #vzPrint h2{font-size:11.5pt;margin:12px 0 4px;border-bottom:1px solid #999;padding-bottom:2px;break-after:avoid}
+  #vzPrint h3{font-size:10.5pt;margin:9px 0 2px;break-after:avoid}
+  #vzPrint p{margin:3px 0 6px}
+  #vzPrint ul,#vzPrint ol{margin:3px 0 6px;padding-left:1.3em}
+  #vzPrint .ps-t{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:9.5pt}
+  #vzPrint .ps-t th,#vzPrint .ps-t td{border:1px solid #888;padding:3px 6px;text-align:left;vertical-align:top}
+  #vzPrint .ps-t th{width:1%;white-space:nowrap;font-weight:700}
+  #vzPrint .ps-t ul{margin:0;padding-left:1.1em}
+  #vzPrint .ps-box{border:1px solid #888;border-radius:4px;padding:5px 8px;margin:6px 0;break-inside:avoid}
+  #vzPrint .ps-gl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0}
+  #vzPrint .ps-gl dt{font-weight:700}#vzPrint .ps-gl dd{margin:0}
+  #vzPrint .ps-foot{font-size:8pt;color:#444!important;-webkit-text-fill-color:#444!important;border-top:1px solid #bbb;padding-top:3px;margin-top:10px}
+  #vzPrint .ps-trow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  #vzPrint .ps-var{flex:0 0 auto;width:15mm;height:15mm;border:2.5px solid #000;border-radius:3mm;display:grid;place-items:center;font:900 22pt/1 Arial,sans-serif}
+  #vzPrint .ps-who{width:100%;border-collapse:collapse;margin:4px 0 6px}
+  #vzPrint .ps-who td{border:1px solid #000;padding:7px 6px;font-size:9.5pt}
+  #vzPrint .ps-ins{font-size:9.5pt;font-style:italic}
+  #vzPrint .ps-q{padding-left:1.9em}
+  #vzPrint .ps-q>li{margin:0 0 7px;break-inside:avoid;page-break-inside:avoid}
+  #vzPrint .ps-q .qt{font-weight:700;margin-bottom:2px}
+  #vzPrint .ps-o{list-style:none;padding-left:.4em;margin:0}
+  #vzPrint .ps-o li{margin:1px 0}
+  #vzPrint .ps-o .lt{display:inline-block;width:1.4em;font-weight:700}
+  #vzPrint .ps-key th,#vzPrint .ps-key td{text-align:center;width:auto;font-size:10pt}
+  #vzPrint .ps-key td{font-weight:800}
+  #vzPrint .ps-kl{padding-left:2em}
+  #vzPrint .ps-kl li{margin:1px 0;font-size:9.5pt}
+  #vzPrint .vz-svg{border:1px solid #999;border-radius:4px;padding:4px;margin:6px 0;break-inside:avoid}
+  #vzPrint .vz-svg svg{width:100%;max-width:150mm;height:auto;display:block;margin:0 auto}
+  #vzPrint .vz-svg svg *{-webkit-text-fill-color:initial!important}
+  #vzPrint .vz-svg rect{fill:#fff!important;stroke:#333!important}
+  #vzPrint .vz-svg circle{stroke:#999!important}
+  #vzPrint .vz-svg text{fill:#000!important}
+  #vzPrint .vz-svg path,#vzPrint .vz-svg line{stroke:#333!important}
+  #vzPrint .vz-svg marker path{fill:#333!important}
+  #vzPrint .vz-swipe{display:none!important}
+  #vzPrint figcaption{font-size:8pt;text-align:center}
+}
