@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalkulačka zostáv – FPS v 30 hrách a výkon pri strihu videa | lumaportal.sk</title>
+<meta name="description" content="Vyber procesor, grafickú kartu a RAM a zisti odhad FPS v 30 najznámejších hrách, výkon pri strihu videa, úzke hrdlo a cenu zostavy.">
+<meta name="theme-color" content="#0a0e24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luma portál">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero" style="padding-bottom:0">
+    <span class="pill">⚡ Kalkulačka zostáv</span>
+    <h1 style="margin-top:.5em">Koľko FPS dá <span class="grad-text">tvoja zostava?</span></h1>
+    <p>Vyber procesor, grafiku a RAM – alebo zadaj rozpočet a kalkulačka ti zostavu navrhne.</p>
+  </section>
+
+  <div class="calc">
+    <div class="side card">
+      <div class="chips" id="presetChips" style="padding-top:0"></div>
+      <label class="f" for="cpu">🧠 Procesor (CPU)</label><select id="cpu"></select>
+      <label class="f" for="gpu">🎨 Grafická karta (GPU)</label><select id="gpu"></select>
+      <div class="grid g2" style="gap:10px">
+        <div><label class="f" for="ram">🗂️ RAM</label><select id="ram"><option value="8">8 GB</option><option value="16" selected>16 GB</option><option value="32">32 GB</option><option value="64">64 GB</option></select></div>
+        <div><label class="f" for="memtype">Typ pamäte</label><select id="memtype"><option>DDR4</option><option>DDR5</option></select></div>
+      </div>
+      <details class="acc" style="margin-top:14px"><summary>💶 Navrhni mi zostavu podľa rozpočtu</summary><div class="in">
+        <label class="f" for="budget">Rozpočet na celé PC (bez monitora)</label>
+        <input type="number" id="budget" inputmode="numeric" value="1200" min="500" step="50">
+        <label class="f" for="goal">Na čo hlavne</label>
+        <select id="goal"><option value="g1080">Hry vo Full HD</option><option value="g1440" selected>Hry v 1440p</option><option value="video">Strih videa</option></select>
+        <p style="margin:10px 0 0"><button class="btn sm" id="suggest">✨ Navrhnúť</button></p>
+        <p class="small muted" id="suggestOut" style="margin:8px 0 0"></p>
+      </div></details>
+      <p style="margin:12px 0 0" class="row"><button class="btn ghost sm" id="share">🔗 Skopírovať odkaz na zostavu</button></p>
+    </div>
+
+    <div>
+      <div class="kpis" id="kpis"></div>
+      <div id="warn"></div>
+      <div class="chips"><button class="chip on" data-t="games">🎮 Herný výkon</button><button class="chip" data-t="work">🎬 Strih videa a práca</button><button class="chip" data-t="parts">🧾 Rozpis ceny</button></div>
+      <div id="tab-games" class="card"></div>
+      <div id="tab-work" class="card" hidden></div>
+      <div id="tab-parts" class="card" hidden></div>
+      <p class="small muted" style="margin-top:12px">FPS sú odhad z verejných benchmarkov pri vysokých/ultra detailoch bez DLSS/FSR a bez ray tracingu. S DLSS/FSR bývajú FPS o 30–80 % vyššie, s ray tracingom nižšie. Dáta aktualizované: <span id="upd"></span>.</p>
+    </div>
+  </div>
+</main>
+<script src="data/components.js"></script>
+<script src="data/games.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/kalkulacka.js"></script>
+</body>
+</html>

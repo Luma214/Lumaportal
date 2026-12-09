@@ -1,0 +1,16 @@
+{
+  "name": "lumaportal.sk – počítače, AI a tvorba obsahu",
+  "short_name": "Luma portál",
+  "description": "Polopatistický sprievodca hardvérom, kalkulačka FPS, AI pomocník, strih videa a 20 profesií s AI.",
+  "lang": "sk",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0e24",
+  "theme_color": "#0a0e24",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

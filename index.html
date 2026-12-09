@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>lumaportal.sk – počítače, AI a tvorba obsahu po slovensky</title>
+<meta name="description" content="Polopatistický sprievodca počítačmi, kalkulačka FPS a strihu videa, AI pomocník (Claude, Gemini), strih videa, marketing a 20 profesií s AI.">
+<meta name="theme-color" content="#0a0e24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luma portál">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="lumaportal.sk">
+<meta property="og:description" content="Počítače, AI a tvorba obsahu – jednoducho a po slovensky.">
+<meta property="og:image" content="assets/icon-512.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">🇸🇰 Po slovensky · zadarmo · bez registrácie</span>
+    <h1 style="margin-top:.5em">Počítače, AI a tvorba obsahu – <span class="grad-text">jednoducho</span>.</h1>
+    <p>Zistíš, z čoho sa skladá počítač, aké FPS ti dá tvoja zostava, ako pracovať s AI ako Claude či Gemini, ako strihať videá a ako si AI uľahčí prácu v tvojej profesii.</p>
+    <div class="row"><a class="btn" href="kalkulacka.html">⚡ Spustiť kalkulačku</a><a class="btn ghost" href="hardver.html">🧩 Naučiť sa o PC</a></div>
+  </section>
+
+  <h2>Čo tu nájdeš</h2>
+  <div class="grid g3">
+    <a class="card" href="hardver.html"><div class="ico">🧩</div><h3>Hardvér a softvér</h3><p class="muted">Polopatisticky vysvetlené súčiastky, databáza komponentov zo slovenského trhu a odporúčané zostavy podľa účelu.</p></a>
+    <a class="card" href="kalkulacka.html"><div class="ico">⚡</div><h3>Kalkulačka zostáv</h3><p class="muted">Naklikni procesor, grafiku a RAM – uvidíš odhad FPS v 30 hrách a ako zostava zvládne strih videa.</p></a>
+    <a class="card" href="ai.html"><div class="ico">🤖</div><h3>AI pomocník</h3><p class="muted">Ako písať prompty, Claude vs. Gemini (Free a Pro) a ako si s AI postaviť vlastný web alebo hru zadarmo.</p></a>
+    <a class="card" href="video.html"><div class="ico">🎬</div><h3>Strih videa a marketing</h3><p class="muted">Pravidlá krátkych videí, najlepšie programy, formáty a ako systematicky budovať značku na internete.</p></a>
+    <a class="card" href="profesie.html"><div class="ico">💼</div><h3>Top 20 profesií s AI</h3><p class="muted">Pre 20 najčastejších profesií za počítačom: nástroje, ktoré šetria hodiny, a hotové prompty na skopírovanie.</p></a>
+    <a class="card" href="ai.html#portfolio"><div class="ico">🚀</div><h3>Čo som vytvoril s AI</h3><p class="muted">Reálne projekty autora – hry a tento portál – a ako prebiehala spolupráca človeka a AI.</p></a>
+  </div>
+
+  <h2>Rýchle rady na dnes</h2>
+  <div class="grid g3" id="tips"></div>
+
+  <h2>Pridaj si portál na plochu</h2>
+  <div class="card">
+    <p><b>iPhone:</b> otvor stránku v Safari → tlačidlo <b>Zdieľať</b> (štvorec so šípkou) → <b>Pridať na plochu</b>.<br>
+    <b>Android:</b> v Chrome menu ⋮ → <b>Pridať na plochu / Inštalovať aplikáciu</b>.</p>
+    <p class="muted small" style="margin:0">Portál potom funguje ako aplikácia s vlastnou ikonou a po prvom otvorení aj bez internetu.</p>
+  </div>
+</main>
+<script src="data/components.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const TIPS=[
+ ["🎮","Grafika je pri hrách najdôležitejšia","Pri hernom PC daj na grafickú kartu približne 40–50 % rozpočtu."],
+ ["🧠","RAM v roku 2026 zdražela","32 GB DDR5 stojí niekoľkonásobne viac ako pred rokom. Pre lacnú zostavu zváž platformu s DDR4."],
+ ["🔌","Nešetri na zdroji","Lacný zdroj bez certifikácie môže poškodiť celý počítač. Hľadaj aspoň 80+ Bronze od známej značky."],
+ ["🎙️","Zvuk > obraz","Pri videu ľudia odpustia horšie svetlo, ale nie zlý zvuk. Aj lacný mikrofón pomôže viac ako nová kamera."],
+ ["✍️","Prompt = rola + kontext + úloha + formát","AI odpovedá tak dobre, ako dobre jej zadáš úlohu. Vyskúšaj generátor promptov v sekcii AI."],
+ ["📦","SSD zrýchli aj starý počítač","Výmena HDD za SSD je najlacnejší upgrade, ktorý pocítiš okamžite."],
+ ["🌡️","Prach je nepriateľ","Raz za pol roka vyfúkaj ventilátory – nižšie teploty = tichší a rýchlejší počítač."],
+ ["🎬","Prvé 3 sekundy rozhodujú","Pri Shorts/Reels začni otázkou alebo prekvapivým faktom, nie pozdravom."],
+ ["🔐","Neposielaj AI citlivé údaje","Heslá, rodné čísla či čísla kariet do chatu s AI nepatria."]
+];
+const day=Math.floor(Date.now()/864e5);
+document.getElementById("tips").innerHTML=[0,1,2].map(i=>TIPS[(day*3+i)%TIPS.length]).map(t=>`<div class="card"><div class="ico">${t[0]}</div><h3>${t[1]}</h3><p class="muted" style="margin:0">${t[2]}</p></div>`).join("");
+</script>
+</body>
+</html>

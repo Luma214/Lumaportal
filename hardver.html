@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hardvér a softvér – sprievodca a databáza komponentov | lumaportal.sk</title>
+<meta name="description" content="Čo je hardvér a softvér, z čoho sa skladá počítač, databáza komponentov zo slovenského trhu a odporúčané zostavy podľa účelu.">
+<meta name="theme-color" content="#0a0e24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luma portál">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">🧩 Hardvér a softvér</span>
+    <h1 style="margin-top:.5em">Počítač vysvetlený <span class="grad-text">ako ľudské telo</span></h1>
+    <p>Bez zbytočných skratiek. Najprv pochopíš, čo ktorá súčiastka robí, potom si vyberieš konkrétne modely zo slovenských obchodov.</p>
+    <div class="toc"><a class="chip" href="#zaklady">Základy</a><a class="chip" href="#komponenty">Súčiastky</a><a class="chip" href="#zostavy">Zostavy podľa účelu</a><a class="chip" href="#databaza">Databáza</a></div>
+  </section>
+
+  <section id="zaklady" class="section">
+    <h2>Hardvér vs. softvér</h2>
+    <div class="grid g2">
+      <div class="card"><div class="ico">🦾</div><h3>Hardvér = telo</h3><p>Všetko, čoho sa dá <b>fyzicky dotknúť</b>: procesor, grafika, pamäť, disk, monitor, klávesnica. Ako telo a orgány človeka – bez nich nič nefunguje.</p></div>
+      <div class="card"><div class="ico">💭</div><h3>Softvér = myšlienky</h3><p><b>Programy a operačný systém</b> (Windows, macOS, Linux, hry, prehliadač), ktoré hardvéru hovoria, čo má robiť. Ako myšlienky a vedomosti – bez tela ich nemáš kde použiť.</p></div>
+    </div>
+  </section>
+
+  <section id="komponenty" class="section">
+    <h2>Z čoho sa skladá počítač</h2>
+    <div id="parts"></div>
+  </section>
+
+  <section id="zostavy" class="section">
+    <h2>Odporúčané zostavy podľa účelu</h2>
+    <p class="muted">Klikni na „Otvoriť v kalkulačke“ a uvidíš odhad FPS aj výkon pri strihu videa.</p>
+    <div class="grid g3" id="presets"></div>
+  </section>
+
+  <section id="databaza" class="section">
+    <h2>Databáza komponentov (SK trh)</h2>
+    <div class="note warn">Ceny sú <b>orientačné</b> (stav: <span id="upd"></span>). Ceny pamätí a grafík sa v roku 2026 rýchlo menia – v karte produktu nájdeš odkazy na aktuálnu cenu v slovenských obchodoch.</div>
+    <div class="chips" id="cats"></div>
+    <div class="row" style="margin-bottom:10px">
+      <input type="search" id="q" placeholder="Hľadať (napr. 5060, Ryzen, Samsung)…" style="flex:1;min-width:180px">
+      <select id="sort" style="width:auto"><option value="price">Najlacnejšie</option><option value="-price">Najdrahšie</option><option value="perf">Najvýkonnejšie</option><option value="name">Podľa názvu</option></select>
+    </div>
+    <div class="chips" id="brands"></div>
+    <div class="plist" id="list"></div>
+  </section>
+</main>
+<script src="data/components.js"></script>
+<script src="data/games.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/hardver.js"></script>
+</body>
+</html>

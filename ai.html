@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI pomocník – Claude, Gemini, prompty a web s AI zadarmo | lumaportal.sk</title>
+<meta name="description" content="Ako používať AI v živote, škole aj práci: režimy práce, generátor promptov, porovnanie Claude a Gemini (Free vs. Pro) a návod, ako postaviť web s AI zadarmo.">
+<meta name="theme-color" content="#0a0e24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luma portál">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">🤖 Kompletný AI pomocník</span>
+    <h1 style="margin-top:.5em">AI nie je vyhľadávač. Je to <span class="grad-text">partner</span>.</h1>
+    <p>Naučíš sa, ako s umelou inteligenciou pracovať v bežnom živote, pri štúdiu, tvorbe obsahu aj programovaní – a ako si s ňou postaviť vlastný web zadarmo.</p>
+    <div class="toc"><a class="chip" href="#rezimy">Režimy práce</a><a class="chip" href="#prompt">Generátor promptov</a><a class="chip" href="#porovnanie">Claude vs. Gemini</a><a class="chip" href="#web">Web s AI</a><a class="chip" href="#portfolio">Portfólio</a></div>
+  </section>
+
+  <section id="rezimy" class="section">
+    <h2>4 režimy práce s AI</h2>
+    <div class="grid g2">
+      <div class="card"><div class="ico">🧑‍💼</div><h3>1. Asistent (denné použitie)</h3><ul><li>Rýchle odpovede a preklady</li><li>Zložitá téma jednoduchou rečou</li><li>Plánovanie dňa, písanie e-mailov</li><li>Zhrnutie dlhých textov a PDF</li></ul></div>
+      <div class="card"><div class="ico">🎓</div><h3>2. Tútor (štúdium)</h3><ul><li>Príprava na skúšky</li><li>Učivo krok za krokom</li><li>Testové otázky na precvičenie</li><li>Kontrola gramatiky a štylistiky</li></ul></div>
+      <div class="card"><div class="ico">✨</div><h3>3. Kreatívec (články a prezentácie)</h3><ul><li>Osnova slajdov, návrh vizuálov, text pre rečníka</li><li>Blogové články</li><li>Scenáre pre TikTok / Reels / YouTube</li><li>Pútavé nadpisy (hooky)</li></ul></div>
+      <div class="card"><div class="ico">🧑‍💻</div><h3>4. Vibe Coding (programovanie)</h3><ul><li>Weby, kalkulačky a hry len popisom</li><li>Diktuješ, čo chceš – AI píše kód</li><li>Nemusíš vedieť programovať naspamäť</li><li>Takto vznikol aj tento portál</li></ul></div>
+    </div>
+  </section>
+
+  <section id="prompt" class="section">
+    <h2>Ako komunikovať s AI</h2>
+    <p>Zlaté pravidlo dobrého príkazu (promptu) má 4 časti. Vyplň ich a skopíruj hotový prompt do Claude alebo Gemini.</p>
+    <div class="grid g2">
+      <div class="card">
+        <label class="f" for="p1">1️⃣ Rola – kým má AI byť</label><input type="text" id="p1" value="Správaj sa ako skúsený IT poradca na Slovensku.">
+        <label class="f" for="p2">2️⃣ Kontext – pre koho a prečo</label><input type="text" id="p2" value="Vysvetľuješ to človeku, ktorý sa nevyzná v počítačoch a má rozpočet 1 000 €.">
+        <label class="f" for="p3">3️⃣ Úloha – čo presne vytvoriť</label><input type="text" id="p3" value="Porovnaj grafické karty RTX 5060 a RX 9060 XT na hranie vo Full HD.">
+        <label class="f" for="p4">4️⃣ Formát a obmedzenia</label><input type="text" id="p4" value="Použi odrážky, stručné vety, bez odborného žargónu, ceny v eurách.">
+        <div class="chips" style="margin-top:10px" id="pex"></div>
+      </div>
+      <div class="card">
+        <h3>Hotový prompt</h3>
+        <pre class="code" id="pout"></pre>
+        <button class="btn" id="pcopy">📋 Skopírovať</button>
+        <h3 style="margin-top:18px">Technika iterácie</h3>
+        <p class="muted">Prvá odpoveď je návrh, nie konečný výsledok. Oprav ju ako kolegu:</p>
+        <pre class="code">„Toto je príliš zložité. Zjednoduš druhý odsek a pridaj príklad z praxe.“</pre>
+        <pre class="code">„Skráť to na polovicu a zachovaj len 3 najdôležitejšie body.“</pre>
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px">Dlhodobé prispôsobenie – aby si AI pamätala</h3>
+    <div class="grid g2">
+      <div class="card"><h3>Gemini</h3><p>V nastaveniach si ulož <b>preferencie / pokyny</b> (napr. „odpovedaj po slovensky, stručne, ceny v eurách“). Gemini ich použije v každom rozhovore.</p></div>
+      <div class="card"><h3>Claude</h3><p>Vytvor si <b>Projekt</b> a nahraj doň podkladové súbory (napr. <code>.md</code> so zadaním). Claude ich má k dispozícii v každom chate projektu, takže nemusíš kontext vysvetľovať znova a šetríš limit správ. Claude má aj <b>pamäť</b> naprieč rozhovormi.</p></div>
+    </div>
+    <div class="note">🔐 Do AI nikdy nevkladaj heslá, čísla kariet, rodné čísla ani citlivé údaje iných ľudí.</div>
+  </section>
+
+  <section id="porovnanie" class="section">
+    <h2>Gemini vs. Claude: Free vs. Pro</h2>
+    <div class="tablewrap card" style="padding:0">
+      <table class="cmp">
+        <thead><tr><th></th><th>Gemini Free</th><th>Google AI Pro (Gemini)</th><th>Claude Free</th><th>Claude Pro</th></tr></thead>
+        <tbody>
+          <tr><td>Cena</td><td>0 €</td><td>cca 22 € / mes.</td><td>0 €</td><td>cca 18–22 € / mes. (podľa DPH)</td></tr>
+          <tr><td>Silné stránky</td><td>Prepojenie s Google vyhľadávaním (aktuálne ceny, správy), rýchle odpovede, hlasový režim Gemini Live, práca s obrázkami</td><td>Obrovské kontextové okno (celé knihy, dlhé videá), hlbšie uvažovanie (Deep Think), integrácia do Gmailu, Dokumentov, Disku a Tabuliek, generovanie obrázkov</td><td>Prirodzený, ľudský štýl písania a výborná slovenčina, <b>Artifacts</b> – živý náhľad webu, hry či dokumentu priamo vedľa chatu</td><td>Výrazne vyššie limity, najsilnejšie modely (Opus, Sonnet), <b>Projekty</b>, prepojenie s <b>GitHubom</b>, konektory cez <b>MCP</b> (napr. Supabase), <b>Claude Code</b> na programovanie</td></tr>
+          <tr><td>Obmedzenia</td><td>Menšie limity pre hĺbkovú analýzu a zložité programovanie</td><td>Najviac vyťažíš, ak žiješ v ekosystéme Google</td><td>Prísne limity správ – v špičke sa minú rýchlo a treba počkať niekoľko hodín</td><td>Aj Pro má limity, ktoré sa obnovujú v časových oknách</td></tr>
+          <tr><td>Pre koho</td><td>Každý na bežné otázky</td><td>Kto denne pracuje v Google Workspace a s veľkými súbormi</td><td>Na vyskúšanie a písanie textov</td><td>Programovanie webov a aplikácií, dlhé texty, projekty</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Ceny a funkcie sa menia – aktuálny stav nájdeš na <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a> a <a href="https://one.google.com/about/ai-premium" target="_blank" rel="noopener">one.google.com</a>.</p>
+    <div class="note"><b>Tip z praxe:</b> Gemini používam na rýchle hľadanie aktuálnych informácií, Claude na písanie a programovanie. Navzájom sa skvele dopĺňajú.</div>
+  </section>
+
+  <section id="web" class="section">
+    <h2>Ako vytvoriť web alebo hru s AI – od nuly po zverejnenie</h2>
+    <ol class="steps">
+      <li><h3>Návrh a kód (Claude / Gemini)</h3><p>Priprav si podkladové <code>.md</code> súbory so zadaním (čo má web obsahovať) – AI nemusí opakovane počúvať vysvetľovanie a šetríš limity. Požiadavky diktuj alebo píš. Odporúčaný základ: <b>statický HTML/CSS/JS</b> web alebo framework <b>Astro</b>. Výsledok kontroluješ v náhľade (Artifacts) a ladíš detaily.</p></li>
+      <li><h3>Uloženie kódu na GitHub (0 €)</h3><p>Založ si účet na <b>github.com</b>, vytvor repozitár a prepoj ho s Claude – alebo doň nahraj vygenerované súbory.</p></li>
+      <li><h3>Zverejnenie na internete</h3>
+        <div class="grid g3" style="margin-top:8px">
+          <div class="card"><h3>A · Úplne zadarmo</h3><p><b>GitHub Pages</b>, <b>Vercel</b> alebo <b>Netlify</b>. Získaš adresu typu <code>meno.github.io</code>, HTTPS a automatickú aktualizáciu pri každej zmene.</p><span class="tag ok">0 €</span><span class="tag">jednoduchý web 1–3 dni</span></div>
+          <div class="card"><h3>B · Vlastná doména</h3><p>Kúp si <code>.sk</code> alebo <code>.com</code> doménu (Websupport, Forpsi, Cloudflare) a nasmeruj ju na GitHub Pages / Vercel. Hosting ostáva zadarmo.</p><span class="tag ok">cca 10–15 € / rok</span></div>
+          <div class="card"><h3>C · Databáza a prihlasovanie</h3><p>Ak web ukladá dáta používateľov, pridaj <b>Supabase</b> (štedrý bezplatný plán). Pre informačný web s kalkulačkou netreba – stačia statické dátové súbory.</p><span class="tag ok">Free plán</span><span class="tag">väčší portál 1–2 týždne</span></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="portfolio" class="section">
+    <h2>Čo som vytvoril s AI</h2>
+    <p class="muted">Reálne projekty Michala Erdélyho – bez programátorského vzdelania, s pomocou Claude AI, Gemini a GitHubu.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ico">⚽</div><h3>Vlastné webové hry</h3><p>Futbalový manažér s Ultimate Teamom, farmárska hra a podnikateľský simulátor – všetko beží v prehliadači cez GitHub Pages.</p>
+        <p class="small muted"><b>Najťažšie:</b> udržať veľký projekt prehľadný. <b>Riešenie:</b> zadanie v .md súboroch a práca po menších krokoch.</p>
+        <div class="row"><a class="btn sm ghost" href="https://luma214.github.io/Futbal27/" target="_blank" rel="noopener">⚽ Football 27</a><a class="btn sm ghost" href="https://luma214.github.io/football-manager-2026/" target="_blank" rel="noopener">📋 Football Manager</a></div></div>
+      <div class="card"><div class="ico">🌐</div><h3>Tento portál – lumaportal.sk</h3><p>Zadanie som napísal do troch .md súborov, Claude z nich postavil kompletný web a nahral ho na GitHub. Ja som kontroloval výsledok na mobile a hovoril, čo zmeniť.</p><span class="tag">Človek + Claude + Gemini + GitHub</span></div>
+      <div class="card"><div class="ico">📊</div><h3>Automatizácia hardvérových dát</h3><p>AI spracúva benchmarky a ceny z internetu do prehľadných tabuliek, z ktorých čerpá kalkulačka FPS. Dáta sa dajú pravidelne obnoviť jedným zadaním.</p><a class="btn sm ghost" href="kalkulacka.html">⚡ Pozrieť kalkulačku</a></div>
+    </div>
+  </section>
+</main>
+<script src="data/components.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const ids=["p1","p2","p3","p4"], out=document.getElementById("pout");
+const EX={
+  "📚 Škola":["Správaj sa ako trpezlivý učiteľ biológie.","Pripravujem sa na maturitu, učivo mi nejde.","Vysvetli fotosyntézu a polož mi 5 kontrolných otázok.","Krátke odseky, príklady z bežného života, otázky na konci."],
+  "🎬 Video":["Si skúsený tvorca krátkych videí na TikTok.","Robím videá o počítačoch pre slovenských tínedžerov.","Napíš scenár 30-sekundového videa „Najlepšia grafika do 350 €“.","Hook do 3 sekúnd, 5 záberov s textom titulkov, výzva k akcii na konci."],
+  "💻 Web":["Si senior frontend vývojár.","Robím jednoduchý web pre kaderníctvo v Michalovciach, otvárať ho budú hlavne na mobile.","Vytvor úvodnú stránku s cenníkom, otváracími hodinami a tlačidlom Zavolať.","Jeden HTML súbor, čisté CSS bez knižníc, moderný dizajn, slovenčina."],
+  "✉️ E-mail":["Si profesionálny asistent.","Píšem šéfovi, že potrebujem voľno v piatok.","Napíš krátky zdvorilý e-mail so žiadosťou o dovolenku.","Max. 5 viet, vykanie, bez zbytočných fráz."]
+};
+document.getElementById("pex").innerHTML=Object.keys(EX).map(k=>`<button class="chip" data-k="${k}">${k}</button>`).join("");
+document.getElementById("pex").onclick=e=>{const b=e.target.closest("button");if(!b)return;EX[b.dataset.k].forEach((v,i)=>document.getElementById(ids[i]).value=v);gen()};
+function gen(){out.textContent=ids.map(i=>document.getElementById(i).value.trim()).filter(Boolean).join("\n\n")}
+ids.forEach(i=>document.getElementById(i).addEventListener("input",gen));gen();
+document.getElementById("pcopy").onclick=()=>copyText(out.textContent);
+</script>
+</body>
+</html>

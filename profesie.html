@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Top 20 profesií za počítačom s AI – nástroje a hotové prompty | lumaportal.sk</title>
+<meta name="description" content="Pre 20 najčastejších profesií za počítačom na Slovensku: čo robia, aké nástroje im ušetria hodiny a hotové prompty pre AI na skopírovanie.">
+<meta name="theme-color" content="#0a0e24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luma portál">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">💼 Top 20 profesií na Slovensku</span>
+    <h1 style="margin-top:.5em">Ušetri hodiny práce <span class="grad-text">s AI</span></h1>
+    <p>Nájdi svoju profesiu: čo robí, ktoré nástroje jej šetria čas a konkrétny prompt, ktorý si hneď skopíruješ do Claude alebo Gemini.</p>
+  </section>
+  <input type="search" id="q" placeholder="Hľadať profesiu alebo nástroj (napr. Excel, učiteľ)…">
+  <div class="grid g2" id="list" style="margin-top:14px"></div>
+  <div class="note" style="margin-top:18px">Všetko, čo AI vytvorí (čísla, zákony, fakty), si pred použitím skontroluj. AI je rýchly pomocník, ale zodpovednosť za výsledok máš ty.</div>
+</main>
+<script src="data/components.js"></script>
+<script src="data/professions.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const L=document.getElementById("list"), q=document.getElementById("q");
+function render(){
+  const s=q.value.trim().toLowerCase();
+  const items=PROFESSIONS.map((p,i)=>({...p,i})).filter(p=>!s||(p.name+" "+p.what+" "+p.tools.join(" ")+" "+p.ai.join(" ")).toLowerCase().includes(s));
+  L.innerHTML=items.map(p=>`<div class="card"><div class="row" style="flex-wrap:nowrap"><div class="ico" style="margin:0">${p.icon}</div><div><span class="small muted">${p.i+1}.</span><h3 style="margin:0">${esc(p.name)}</h3></div></div>
+    <p class="muted" style="margin-top:8px"><b>Čo robí:</b> ${esc(p.what)}</p>
+    <p style="margin-bottom:4px"><b>Nástroje, ktoré šetria hodiny</b></p><div>${p.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <p style="margin:10px 0 4px"><b>S čím pomôže AI</b></p><ul>${p.ai.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+    <details class="acc" style="margin-top:10px"><summary>✍️ Hotový prompt na skopírovanie</summary><div class="in"><pre class="code">${esc(p.prompt)}</pre><button class="btn sm" data-i="${p.i}">📋 Skopírovať</button></div></details></div>`).join("")||`<p class="muted">Nič sa nenašlo.</p>`;
+}
+L.onclick=e=>{const b=e.target.closest("button[data-i]");if(b)copyText(PROFESSIONS[b.dataset.i].prompt)};
+q.oninput=render;render();
+</script>
+</body>
+</html>
