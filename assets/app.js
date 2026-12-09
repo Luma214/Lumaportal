@@ -3,11 +3,11 @@
   const NAV=[
     {href:"index.html",     icon:"🏠", label:"Domov"},
     {href:"vzdelavanie.html",icon:"🎓", label:"Vzdelávanie"},
-    {href:"hardver.html",   icon:"🧩", label:"Hardvér"},
-    {href:"kalkulacka.html",icon:"⚡", label:"Kalkulačka"},
+    {href:"profesie.html",  icon:"💼", label:"Profesie"},
     {href:"ai.html",        icon:"🤖", label:"AI"},
     {href:"video.html",     icon:"🎬", label:"Video"},
-    {href:"profesie.html",  icon:"💼", label:"Profesie"}
+    {href:"hardver.html",   icon:"🧩", label:"Hardvér"},
+    {href:"kalkulacka.html",icon:"⚡", label:"Kalkulačka"}
   ];
   const page=(location.pathname.split("/").pop()||"index.html");
   const links=cls=>NAV.map(n=>`<a href="${n.href}" class="${n.href===page?"on":""}"><span>${n.icon}</span>${cls?"":" "}${n.label}</a>`).join("");
