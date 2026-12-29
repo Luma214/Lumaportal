@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ONE BEEP</title>
+<meta name="description" content="Hra o vlastnej opravovni počítačov. Na telefóne sa hrá na šírku.">
+<link rel="icon" href="img/ikona-180.png">
+<link rel="apple-touch-icon" href="img/ikona-180.png">
+<style>
+html,body{margin:0;height:100%;background:#0c1416;overflow:hidden;overscroll-behavior:none;touch-action:none}
+iframe{position:fixed;left:0;top:0;border:0;background:#0c1416;transform-origin:0 0}
+</style>
+</head>
+<body>
+<iframe id="hra" title="ONE BEEP" allow="fullscreen;gamepad;autoplay;screen-wake-lock" allowfullscreen></iframe>
+<script>
+// Na telefóne je hra vždy na šírku. Keď ho hráč drží na výšku, celá hra sa otočí o 90 stupňov aj s dotykmi.
+const f=document.getElementById('hra'),dotyk=matchMedia('(pointer:coarse)').matches;
+function rozloz(){const w=innerWidth,h=innerHeight,o=dotyk&&h>w;f.style.width=(o?h:w)+'px';f.style.height=(o?w:h)+'px';f.style.transform=o?'translateX('+w+'px) rotate(90deg)':''}
+addEventListener('resize',rozloz);addEventListener('orientationchange',()=>setTimeout(rozloz,250));rozloz();
+f.addEventListener('load',()=>{try{f.contentWindow.focus()}catch(e){}});
+for(const n of['touchmove','gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+// Safari pri skrytí lišty posunie stránku, hra má ostať na mieste
+if(window.visualViewport)visualViewport.addEventListener('scroll',()=>scrollTo(0,0));
+f.src='index.html?ram'+location.hash;
+</script>
+</body>
+</html>

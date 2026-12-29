@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* na telefóne je hra vždy na šírku: mobil.html ju otočí a otvorí v sebe (?ram) */if(!/[?&](ram|stol)\b/.test(location.search)&&matchMedia('(pointer:coarse)').matches&&!window.obfs)location.replace('mobil.html'+location.hash)</script>
+<meta name="robots" content="noindex,nofollow">
+<title>ONE BEEP Demo</title>
+<link rel="stylesheet" href="hotove/styl.css?v=a6597a33dd">
+<link rel="icon" href="img/ikona-180.png">
+<link rel="apple-touch-icon" href="img/ikona-180.png">
+</head>
+<body>
+<header id="top"></header>
+<main id="app"><p class="load">ONE BEEP</p></main>
+<nav id="tabs"></nav>
+<div id="sv" hidden><div id="sv-app">
+<canvas id="sv-c"></canvas>
+<div id="sv-hud">
+  <div id="sv-dot"></div>
+  <div id="sv-top"><button id="sv-info" aria-label="Financie a čas"></button><button id="sv-bMenu">Menu</button></div>
+  <div id="sv-hint"></div><div id="sv-task" hidden></div><div id="sv-card" hidden><b></b><span></span></div><div id="sv-ring" hidden></div>
+  <div id="sv-goal" hidden><i></i><span></span></div><div id="sv-bub" hidden></div><div id="sv-shop" hidden></div>
+  <button id="sv-act2" hidden></button><button id="sv-act" hidden></button><div id="sv-joy" hidden><i></i></div>
+</div>
+<div id="sv-fade"></div>
+<section id="sv-menu" class="sheet" hidden></section>
+<div id="sv-load"></div></div></div>
+<div id="sheet" hidden style="display:none"></div>
+<div id="toast"></div>
+<script src="hotove/jadro.js?v=a6597a33ddw"></script>
+<script>OB.nacitaj('a6597a33dd', '2e0bff7fdd')</script>
+</body>
+</html>
