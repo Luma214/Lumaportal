@@ -24,7 +24,7 @@ f.addEventListener('load',()=>{try{f.contentWindow.focus()}catch(e){}});
 for(const n of['touchmove','gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 // Safari pri skrytí lišty posunie stránku, hra má ostať na mieste
 if(window.visualViewport)visualViewport.addEventListener('scroll',()=>scrollTo(0,0));
-f.src='index.html?ram'+location.hash;
+f.src='index.html?ram'+(location.search ? '&'+location.search.slice(1) : '')+location.hash;
 </script>
 </body>
 </html>
